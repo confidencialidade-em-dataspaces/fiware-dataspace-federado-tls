@@ -1,0 +1,28 @@
+# Proxy TLS (terminacao TLS) na frente do conector de ${PARTICIPANT}.
+# Recebe HTTPS na porta 8443 vindo das outras VMs e do navegador, e repassa em HTTP
+# para o conector pela rede Docker interna da propria VM (o trecho em HTTP nunca
+# sai pela placa de rede). As variaveis ${...} sao preenchidas pela imagem oficial
+# do nginx (envsubst); $host, $remote_addr etc. sao variaveis do proprio nginx.
+server {
+    listen 8443 ssl;
+    server_name _;
+
+    ssl_certificate     /etc/nginx/tls/server.crt;
+    ssl_certificate_key /etc/nginx/tls/server.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache   shared:SSL:10m;
+    ssl_session_timeout 1h;
+
+    client_max_body_size 5m;
+
+    location / {
+        proxy_pass http://connector-${PARTICIPANT}:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 60s;
+    }
+}

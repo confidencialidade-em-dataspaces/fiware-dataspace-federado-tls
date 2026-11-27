@@ -1,0 +1,114 @@
+# Data space federado -- montadora + 2 fornecedores Tier-1, cada um com Orion + conector.
+# Cada participante fica numa rede Docker propria (o "dominio de rede" da empresa); so os
+# conectores entram tambem na rede compartilhada do data space. Assim o Orion de um
+# participante NAO alcanca o Orion de outro: toda federacao NGSI atravessa os conectores.
+
+x-mongo: &mongo
+  image: mongo:4.4
+  command: --nojournal --wiredTigerCacheSizeGB 0.25
+  restart: unless-stopped
+
+x-orion: &orion
+  image: fiware/orion:latest
+  platform: linux/amd64
+  restart: unless-stopped
+
+x-connector: &connector
+  build: ./connector
+  restart: unless-stopped
+  environment: &connector-env
+    SHARED_TOKEN: dataspace-demo-trust-2026
+    POLICY_TTL_MINUTES: "15"
+
+services:
+  # ---------------------------------------------------------------------
+  # Montadora (OEM)
+  # ---------------------------------------------------------------------
+  mongo-montadora:
+    <<: *mongo
+    volumes: [mongo-montadora:/data/db]
+    networks: [rede-montadora]
+
+  orion-montadora:
+    <<: *orion
+    depends_on: [mongo-montadora]
+    command: -dbURI mongodb://mongo-montadora:27017/orion -logLevel INFO
+    ports: ["1026:1026"]
+    networks: [rede-montadora]
+
+  connector-montadora:
+    <<: *connector
+    depends_on: [orion-montadora]
+    environment:
+      <<: *connector-env
+      PARTICIPANT_ID: montadora
+    ports: ["8080:8080"]
+    networks: [rede-montadora, dataspace]
+
+  # ---------------------------------------------------------------------
+  # Fornecedor Tier-1 de baterias
+  # ---------------------------------------------------------------------
+  mongo-baterias:
+    <<: *mongo
+    volumes: [mongo-baterias:/data/db]
+    networks: [rede-baterias]
+
+  orion-baterias:
+    <<: *orion
+    depends_on: [mongo-baterias]
+    command: -dbURI mongodb://mongo-baterias:27017/orion -logLevel INFO
+    ports: ["1027:1026"]
+    networks: [rede-baterias]
+
+  connector-baterias:
+    <<: *connector
+    depends_on: [orion-baterias]
+    environment:
+      <<: *connector-env
+      PARTICIPANT_ID: baterias
+    ports: ["8081:8080"]
+    networks: [rede-baterias, dataspace]
+
+  # ---------------------------------------------------------------------
+  # Fornecedor Tier-1 de assentos (just-in-sequence)
+  # ---------------------------------------------------------------------
+  mongo-assentos:
+    <<: *mongo
+    volumes: [mongo-assentos:/data/db]
+    networks: [rede-assentos]
+
+  orion-assentos:
+    <<: *orion
+    depends_on: [mongo-assentos]
+    command: -dbURI mongodb://mongo-assentos:27017/orion -logLevel INFO
+    ports: ["1028:1026"]
+    networks: [rede-assentos]
+
+  connector-assentos:
+    <<: *connector
+    depends_on: [orion-assentos]
+    environment:
+      <<: *connector-env
+      PARTICIPANT_ID: assentos
+    ports: ["8082:8080"]
+    networks: [rede-assentos, dataspace]
+
+  # ---------------------------------------------------------------------
+  # Simulador web -- http://localhost:8090
+  # ---------------------------------------------------------------------
+  simulator:
+    image: nginx:alpine
+    restart: unless-stopped
+    volumes: ["./simulator:/usr/share/nginx/html:ro"]
+    ports: ["8090:80"]
+
+networks:
+  rede-montadora:
+  rede-baterias:
+  rede-assentos:
+  dataspace:
+
+volumes:
+  mongo-montadora:
+  mongo-baterias:
+  mongo-assentos:

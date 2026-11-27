@@ -1,0 +1,67 @@
+# VM 3 -- Fornecedor Tier-1 de assentos (JIS) -- CENARIO B (HTTPS/TLS entre conectores).
+# Mongo + Orion + conector + proxy TLS (nginx).
+# Uso (na raiz do projeto, com .env preenchido e tls/certs/ gerado):
+#   docker compose -f deploy/docker-compose.assentos.yaml --env-file .env up -d --build
+# Diferencas para o cenario A (HTTP):
+#   - novo servico proxy-assentos: unico ponto exposto na rede, HTTPS na porta 8443;
+#   - o conector NAO publica mais a 8080 na rede (so 127.0.0.1, para diagnostico local);
+#   - os outros conectores sao chamados em https://<IP>:8443, validando a CA do laboratorio.
+name: ds-assentos-tls
+
+services:
+  mongo-assentos:
+    image: mongo:4.4
+    command: --nojournal --wiredTigerCacheSizeGB 0.25
+    restart: unless-stopped
+    volumes: [mongo-assentos:/data/db]
+    networks: [rede-assentos]
+
+  orion-assentos:
+    image: fiware/orion:latest
+    platform: linux/amd64
+    tmpfs: ["/tmp"]          # evita o loop "PID file found" apos desligamento inesperado
+    restart: unless-stopped
+    depends_on: [mongo-assentos]
+    command: -dbURI mongodb://mongo-assentos:27017/orion -logLevel INFO
+    # Orion NUNCA exposto na rede: so a propria VM (debug) alcanca.
+    ports: ["127.0.0.1:1026:1026"]
+    networks: [rede-assentos]
+
+  connector-assentos:
+    build: ../connector
+    restart: unless-stopped
+    depends_on: [orion-assentos]
+    environment:
+      PARTICIPANT_ID: assentos
+      SHARED_TOKEN: ${SHARED_TOKEN:?defina SHARED_TOKEN no .env}
+      POLICY_TTL_MINUTES: ${POLICY_TTL_MINUTES:-15}
+      # Outros conectores: via proxy HTTPS de cada VM. O proprio Orion e o proprio
+      # conector continuam resolvidos pelo DNS da rede Docker local (HTTP interno).
+      PUBLIC_URL_MONTADORA: https://${IP_MONTADORA:?defina IP_MONTADORA no .env}:${PEER_PORT:-8443}
+      PUBLIC_URL_BATERIAS: https://${IP_BATERIAS:?defina IP_BATERIAS no .env}:${PEER_PORT:-8443}
+      # CA do laboratorio usada para validar o certificado dos outros proxies.
+      PEER_CA_FILE: /certs/ca.crt
+    volumes: ["../tls/certs/ca.crt:/certs/ca.crt:ro"]
+    # Sem porta na rede: so 127.0.0.1 (curl local para diagnostico).
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [rede-assentos]
+
+  proxy-assentos:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on: [connector-assentos]
+    environment:
+      PARTICIPANT: assentos
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ../tls/certs/assentos.crt:/etc/nginx/tls/server.crt:ro
+      - ../tls/certs/assentos.key:/etc/nginx/tls/server.key:ro
+    # Unica porta do participante exposta na rede: HTTPS.
+    ports: ["8443:8443"]
+    networks: [rede-assentos]
+
+networks:
+  rede-assentos:
+
+volumes:
+  mongo-assentos:

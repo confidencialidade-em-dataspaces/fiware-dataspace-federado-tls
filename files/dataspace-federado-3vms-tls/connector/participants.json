@@ -1,0 +1,140 @@
+{
+  "montadora": {
+    "connectorId": "connector-montadora",
+    "label": "Montadora (OEM)",
+    "orionUrl": "http://orion-montadora:1026",
+    "publicUrl": "http://connector-montadora:8080",
+    "servicePath": "/montadora",
+    "offer": {
+      "assetId": "ProductionOrder",
+      "description": "Programacao de producao (call-off JIT/JIS) enviada aos fornecedores",
+      "push": {
+        "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+        "type": "ProductionOrder",
+        "attrs": {
+          "vehicleModel": {"type": "Text", "value": "SUV-E Compacto"},
+          "productionLine": {"type": "Text", "value": "Linha de montagem 2"},
+          "plannedUnits": {"type": "Integer", "value": 40},
+          "requiredParts": {"type": "StructuredValue", "value": {"BAT-72KWH": 40, "SEAT-JIS-SUV-FR": 80}},
+          "status": {"type": "Text", "value": "liberada"},
+          "marginTarget": {"type": "Number", "value": 0.18}
+        }
+      },
+      "pull": null,
+      "policy": {
+        "purpose": "atendimento-programacao-producao",
+        "allowRedistribution": false,
+        "allowedAttrs": ["vehicleModel", "productionLine", "plannedUnits", "requiredParts", "status", "dateObserved"]
+      }
+    },
+    "updates": [
+      {"plannedUnits": {"type": "Integer", "value": 48}, "requiredParts": {"type": "StructuredValue", "value": {"BAT-72KWH": 48, "SEAT-JIS-SUV-FR": 96}}, "status": {"type": "Text", "value": "replanejada"}},
+      {"plannedUnits": {"type": "Integer", "value": 36}, "requiredParts": {"type": "StructuredValue", "value": {"BAT-72KWH": 36, "SEAT-JIS-SUV-FR": 72}}, "status": {"type": "Text", "value": "reduzida"}},
+      {"plannedUnits": {"type": "Integer", "value": 40}, "requiredParts": {"type": "StructuredValue", "value": {"BAT-72KWH": 40, "SEAT-JIS-SUV-FR": 80}}, "status": {"type": "Text", "value": "liberada"}}
+    ]
+  },
+
+  "baterias": {
+    "connectorId": "connector-baterias",
+    "label": "Fornecedor Tier-1 de Baterias",
+    "orionUrl": "http://orion-baterias:1026",
+    "publicUrl": "http://connector-baterias:8080",
+    "servicePath": "/baterias",
+    "offer": {
+      "assetId": "SupplyLot-BAT-72KWH",
+      "description": "Status do lote de baterias (push) e nivel de estoque (pull sob demanda)",
+      "push": {
+        "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+        "type": "SupplyLot",
+        "attrs": {
+          "partNumber": {"type": "Text", "value": "BAT-72KWH"},
+          "quantityReady": {"type": "Integer", "value": 32},
+          "qualityStatus": {"type": "Text", "value": "aprovado"},
+          "estimatedArrival": {"type": "DateTime", "value": "2026-10-04T06:00:00.000Z"},
+          "productionOrderRef": {"type": "Relationship", "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003"},
+          "unitCost": {"type": "Number", "value": 4850.0},
+          "cellSupplier": {"type": "Text", "value": "fornecedor-celulas-tier2"}
+        }
+      },
+      "pull": {
+        "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+        "type": "InventoryLevel",
+        "attrs": {
+          "partNumber": {"type": "Text", "value": "BAT-72KWH"},
+          "stockOnHand": {"type": "Integer", "value": 210},
+          "safetyStock": {"type": "Integer", "value": 60},
+          "coverageDays": {"type": "Number", "value": 3.5},
+          "warehouseCost": {"type": "Number", "value": 12.4}
+        },
+        "allowedAttrs": ["partNumber", "stockOnHand", "safetyStock", "coverageDays"]
+      },
+      "policy": {
+        "purpose": "planejamento-producao",
+        "allowRedistribution": false,
+        "allowedAttrs": ["partNumber", "quantityReady", "qualityStatus", "estimatedArrival", "productionOrderRef", "dateObserved"]
+      }
+    },
+    "updates": [
+      {"quantityReady": {"type": "Integer", "value": 40}, "qualityStatus": {"type": "Text", "value": "aprovado"}},
+      {"quantityReady": {"type": "Integer", "value": 40}, "qualityStatus": {"type": "Text", "value": "retido-inspecao"}},
+      {"quantityReady": {"type": "Integer", "value": 48}, "qualityStatus": {"type": "Text", "value": "aprovado"}}
+    ],
+    "pullUpdates": [
+      {"stockOnHand": {"type": "Integer", "value": 170}, "coverageDays": {"type": "Number", "value": 2.8}},
+      {"stockOnHand": {"type": "Integer", "value": 130}, "coverageDays": {"type": "Number", "value": 2.1}},
+      {"stockOnHand": {"type": "Integer", "value": 210}, "coverageDays": {"type": "Number", "value": 3.5}}
+    ]
+  },
+
+  "assentos": {
+    "connectorId": "connector-assentos",
+    "label": "Fornecedor Tier-1 de Assentos (JIS)",
+    "orionUrl": "http://orion-assentos:1026",
+    "publicUrl": "http://connector-assentos:8080",
+    "servicePath": "/assentos",
+    "offer": {
+      "assetId": "SupplyLot-SEAT-JIS",
+      "description": "Sequenciamento JIS de assentos (push) e nivel de estoque (pull sob demanda)",
+      "push": {
+        "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+        "type": "SupplyLot",
+        "attrs": {
+          "partNumber": {"type": "Text", "value": "SEAT-JIS-SUV-FR"},
+          "quantityReady": {"type": "Integer", "value": 64},
+          "sequenceNumber": {"type": "Integer", "value": 1201},
+          "qualityStatus": {"type": "Text", "value": "aprovado"},
+          "estimatedArrival": {"type": "DateTime", "value": "2026-10-04T05:30:00.000Z"},
+          "productionOrderRef": {"type": "Relationship", "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003"},
+          "unitCost": {"type": "Number", "value": 1320.0}
+        }
+      },
+      "pull": {
+        "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+        "type": "InventoryLevel",
+        "attrs": {
+          "partNumber": {"type": "Text", "value": "SEAT-JIS-SUV-FR"},
+          "stockOnHand": {"type": "Integer", "value": 180},
+          "safetyStock": {"type": "Integer", "value": 40},
+          "coverageDays": {"type": "Number", "value": 2.1},
+          "warehouseCost": {"type": "Number", "value": 6.9}
+        },
+        "allowedAttrs": ["partNumber", "stockOnHand", "safetyStock", "coverageDays"]
+      },
+      "policy": {
+        "purpose": "planejamento-producao",
+        "allowRedistribution": false,
+        "allowedAttrs": ["partNumber", "quantityReady", "sequenceNumber", "qualityStatus", "estimatedArrival", "productionOrderRef", "dateObserved"]
+      }
+    },
+    "updates": [
+      {"quantityReady": {"type": "Integer", "value": 80}, "sequenceNumber": {"type": "Integer", "value": 1241}},
+      {"quantityReady": {"type": "Integer", "value": 96}, "sequenceNumber": {"type": "Integer", "value": 1289}},
+      {"quantityReady": {"type": "Integer", "value": 72}, "sequenceNumber": {"type": "Integer", "value": 1313}}
+    ],
+    "pullUpdates": [
+      {"stockOnHand": {"type": "Integer", "value": 150}, "coverageDays": {"type": "Number", "value": 1.8}},
+      {"stockOnHand": {"type": "Integer", "value": 120}, "coverageDays": {"type": "Number", "value": 1.4}},
+      {"stockOnHand": {"type": "Integer", "value": 180}, "coverageDays": {"type": "Number", "value": 2.1}}
+    ]
+  }
+}

@@ -1,0 +1,7338 @@
+{
+ "stages": [
+  {
+   "id": "E0",
+   "title": "Publicar contexto local (cada domínio no seu Orion)"
+  },
+  {
+   "id": "E1",
+   "title": "Descoberta e negociação (conector ↔ conector)"
+  },
+  {
+   "id": "E2",
+   "title": "Estabelecer a federação NGSI (subscriptions + registrations)"
+  },
+  {
+   "id": "E3",
+   "title": "Federação PUSH: fornecedores → montadora"
+  },
+  {
+   "id": "E4",
+   "title": "Federação PUSH: montadora → fornecedores (fan-out)"
+  },
+  {
+   "id": "E5",
+   "title": "Federação PULL: montadora consulta estoque (forwarding)"
+  },
+  {
+   "id": "E6",
+   "title": "Soberania após a federação (uso da cópia)"
+  },
+  {
+   "id": "E7",
+   "title": "Revogação do acordo pelo fornecedor"
+  }
+ ],
+ "events": [
+  {
+   "rid": "connector-montadora-72e7750c",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/seed",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E0",
+    "Content-Type": "application/json"
+   },
+   "body": {},
+   "kind": "sim",
+   "note": "",
+   "seq": 161,
+   "ts": 1791037962.336344,
+   "connector": "connector-montadora",
+   "stage": "E0",
+   "t": 0
+  },
+  {
+   "rid": "connector-montadora-0df4f005",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/v2/entities?options=upsert",
+   "headers": {
+    "Fiware-ServicePath": "/montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+    "type": "ProductionOrder",
+    "vehicleModel": {
+     "type": "Text",
+     "value": "SUV-E Compacto"
+    },
+    "productionLine": {
+     "type": "Text",
+     "value": "Linha de montagem 2"
+    },
+    "plannedUnits": {
+     "type": "Integer",
+     "value": 40
+    },
+    "requiredParts": {
+     "type": "StructuredValue",
+     "value": {
+      "BAT-72KWH": 40,
+      "SEAT-JIS-SUV-FR": 80
+     }
+    },
+    "status": {
+     "type": "Text",
+     "value": "liberada"
+    },
+    "marginTarget": {
+     "type": "Number",
+     "value": 0.18
+    },
+    "dateObserved": {
+     "type": "DateTime",
+     "value": "2026-10-03T14:32:42.336Z"
+    }
+   },
+   "kind": "ngsi",
+   "note": "publica ProductionOrder no Orion local (/montadora)",
+   "seq": 162,
+   "ts": 1791037962.3365078,
+   "connector": "connector-montadora",
+   "stage": "E0",
+   "t": 0
+  },
+  {
+   "rid": "connector-montadora-0df4f005",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/v2/entities?options=upsert",
+   "status": 204,
+   "headers": {},
+   "body": null,
+   "kind": "ngsi",
+   "seq": 163,
+   "ts": 1791037962.3392031,
+   "connector": "connector-montadora",
+   "stage": "E0",
+   "t": 3
+  },
+  {
+   "rid": "connector-montadora-72e7750c",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/seed",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "status": "seed aplicado",
+    "entities": [
+     "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003"
+    ]
+   },
+   "kind": "sim",
+   "seq": 164,
+   "ts": 1791037962.3393018,
+   "connector": "connector-montadora",
+   "stage": "E0",
+   "t": 3
+  },
+  {
+   "rid": "connector-baterias-070d7616",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/seed",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E0",
+    "Content-Type": "application/json"
+   },
+   "body": {},
+   "kind": "sim",
+   "note": "",
+   "seq": 85,
+   "ts": 1791037962.341542,
+   "connector": "connector-baterias",
+   "stage": "E0",
+   "t": 5
+  },
+  {
+   "rid": "connector-baterias-2a16fa2f",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "orion-baterias",
+   "method": "POST",
+   "path": "/v2/entities?options=upsert",
+   "headers": {
+    "Fiware-ServicePath": "/baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+    "type": "SupplyLot",
+    "partNumber": {
+     "type": "Text",
+     "value": "BAT-72KWH"
+    },
+    "quantityReady": {
+     "type": "Integer",
+     "value": 32
+    },
+    "qualityStatus": {
+     "type": "Text",
+     "value": "aprovado"
+    },
+    "estimatedArrival": {
+     "type": "DateTime",
+     "value": "2026-10-04T06:00:00.000Z"
+    },
+    "productionOrderRef": {
+     "type": "Relationship",
+     "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003"
+    },
+    "unitCost": {
+     "type": "Number",
+     "value": 4850.0
+    },
+    "cellSupplier": {
+     "type": "Text",
+     "value": "fornecedor-celulas-tier2"
+    },
+    "dateObserved": {
+     "type": "DateTime",
+     "value": "2026-10-03T14:32:42.341Z"
+    }
+   },
+   "kind": "ngsi",
+   "note": "publica SupplyLot no Orion local (/baterias)",
+   "seq": 86,
+   "ts": 1791037962.341703,
+   "connector": "connector-baterias",
+   "stage": "E0",
+   "t": 5
+  },
+  {
+   "rid": "connector-baterias-2a16fa2f",
+   "phase": "res",
+   "from": "orion-baterias",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/v2/entities?options=upsert",
+   "status": 204,
+   "headers": {},
+   "body": null,
+   "kind": "ngsi",
+   "seq": 87,
+   "ts": 1791037962.3443708,
+   "connector": "connector-baterias",
+   "stage": "E0",
+   "t": 8
+  },
+  {
+   "rid": "connector-baterias-61ff8071",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "orion-baterias",
+   "method": "POST",
+   "path": "/v2/entities?options=upsert",
+   "headers": {
+    "Fiware-ServicePath": "/baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+    "type": "InventoryLevel",
+    "partNumber": {
+     "type": "Text",
+     "value": "BAT-72KWH"
+    },
+    "stockOnHand": {
+     "type": "Integer",
+     "value": 210
+    },
+    "safetyStock": {
+     "type": "Integer",
+     "value": 60
+    },
+    "coverageDays": {
+     "type": "Number",
+     "value": 3.5
+    },
+    "warehouseCost": {
+     "type": "Number",
+     "value": 12.4
+    },
+    "dateObserved": {
+     "type": "DateTime",
+     "value": "2026-10-03T14:32:42.344Z"
+    }
+   },
+   "kind": "ngsi",
+   "note": "publica InventoryLevel no Orion local (/baterias)",
+   "seq": 88,
+   "ts": 1791037962.344398,
+   "connector": "connector-baterias",
+   "stage": "E0",
+   "t": 8
+  },
+  {
+   "rid": "connector-baterias-61ff8071",
+   "phase": "res",
+   "from": "orion-baterias",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/v2/entities?options=upsert",
+   "status": 204,
+   "headers": {},
+   "body": null,
+   "kind": "ngsi",
+   "seq": 89,
+   "ts": 1791037962.3468008,
+   "connector": "connector-baterias",
+   "stage": "E0",
+   "t": 10
+  },
+  {
+   "rid": "connector-baterias-070d7616",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/seed",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "status": "seed aplicado",
+    "entities": [
+     "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+     "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH"
+    ]
+   },
+   "kind": "sim",
+   "seq": 90,
+   "ts": 1791037962.346907,
+   "connector": "connector-baterias",
+   "stage": "E0",
+   "t": 11
+  },
+  {
+   "rid": "connector-assentos-884921b5",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/seed",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E0",
+    "Content-Type": "application/json"
+   },
+   "body": {},
+   "kind": "sim",
+   "note": "",
+   "seq": 69,
+   "ts": 1791037962.3492029,
+   "connector": "connector-assentos",
+   "stage": "E0",
+   "t": 13
+  },
+  {
+   "rid": "connector-assentos-2241f109",
+   "phase": "req",
+   "from": "connector-assentos",
+   "to": "orion-assentos",
+   "method": "POST",
+   "path": "/v2/entities?options=upsert",
+   "headers": {
+    "Fiware-ServicePath": "/assentos",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+    "type": "SupplyLot",
+    "partNumber": {
+     "type": "Text",
+     "value": "SEAT-JIS-SUV-FR"
+    },
+    "quantityReady": {
+     "type": "Integer",
+     "value": 64
+    },
+    "sequenceNumber": {
+     "type": "Integer",
+     "value": 1201
+    },
+    "qualityStatus": {
+     "type": "Text",
+     "value": "aprovado"
+    },
+    "estimatedArrival": {
+     "type": "DateTime",
+     "value": "2026-10-04T05:30:00.000Z"
+    },
+    "productionOrderRef": {
+     "type": "Relationship",
+     "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003"
+    },
+    "unitCost": {
+     "type": "Number",
+     "value": 1320.0
+    },
+    "dateObserved": {
+     "type": "DateTime",
+     "value": "2026-10-03T14:32:42.349Z"
+    }
+   },
+   "kind": "ngsi",
+   "note": "publica SupplyLot no Orion local (/assentos)",
+   "seq": 70,
+   "ts": 1791037962.349366,
+   "connector": "connector-assentos",
+   "stage": "E0",
+   "t": 13
+  },
+  {
+   "rid": "connector-assentos-2241f109",
+   "phase": "res",
+   "from": "orion-assentos",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/v2/entities?options=upsert",
+   "status": 204,
+   "headers": {},
+   "body": null,
+   "kind": "ngsi",
+   "seq": 71,
+   "ts": 1791037962.352009,
+   "connector": "connector-assentos",
+   "stage": "E0",
+   "t": 16
+  },
+  {
+   "rid": "connector-assentos-6ac710d3",
+   "phase": "req",
+   "from": "connector-assentos",
+   "to": "orion-assentos",
+   "method": "POST",
+   "path": "/v2/entities?options=upsert",
+   "headers": {
+    "Fiware-ServicePath": "/assentos",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+    "type": "InventoryLevel",
+    "partNumber": {
+     "type": "Text",
+     "value": "SEAT-JIS-SUV-FR"
+    },
+    "stockOnHand": {
+     "type": "Integer",
+     "value": 180
+    },
+    "safetyStock": {
+     "type": "Integer",
+     "value": 40
+    },
+    "coverageDays": {
+     "type": "Number",
+     "value": 2.1
+    },
+    "warehouseCost": {
+     "type": "Number",
+     "value": 6.9
+    },
+    "dateObserved": {
+     "type": "DateTime",
+     "value": "2026-10-03T14:32:42.352Z"
+    }
+   },
+   "kind": "ngsi",
+   "note": "publica InventoryLevel no Orion local (/assentos)",
+   "seq": 72,
+   "ts": 1791037962.352031,
+   "connector": "connector-assentos",
+   "stage": "E0",
+   "t": 16
+  },
+  {
+   "rid": "connector-assentos-6ac710d3",
+   "phase": "res",
+   "from": "orion-assentos",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/v2/entities?options=upsert",
+   "status": 204,
+   "headers": {},
+   "body": null,
+   "kind": "ngsi",
+   "seq": 73,
+   "ts": 1791037962.354482,
+   "connector": "connector-assentos",
+   "stage": "E0",
+   "t": 18
+  },
+  {
+   "rid": "connector-assentos-884921b5",
+   "phase": "res",
+   "from": "connector-assentos",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/seed",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "status": "seed aplicado",
+    "entities": [
+     "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+     "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR"
+    ]
+   },
+   "kind": "sim",
+   "seq": 74,
+   "ts": 1791037962.3545868,
+   "connector": "connector-assentos",
+   "stage": "E0",
+   "t": 18
+  },
+  {
+   "rid": "connector-montadora-a757081c",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/contract/request",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E1",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "providerId": "connector-baterias"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 165,
+   "ts": 1791037962.357137,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 21
+  },
+  {
+   "rid": "connector-montadora-427a7289",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "connector-baterias",
+   "method": "GET",
+   "path": "/catalog",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-montadora"
+   },
+   "body": null,
+   "kind": "control",
+   "note": "descoberta: lê o catálogo do provedor",
+   "seq": 166,
+   "ts": 1791037962.357344,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 21
+  },
+  {
+   "rid": "connector-montadora-427a7289",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "connector-montadora",
+   "method": "GET",
+   "path": "/catalog",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": [
+    {
+     "assetId": "SupplyLot-BAT-72KWH",
+     "connectorId": "connector-baterias",
+     "participant": "Fornecedor Tier-1 de Baterias",
+     "description": "Status do lote de baterias (push) e nivel de estoque (pull sob demanda)",
+     "entities": [
+      {
+       "type": "SupplyLot",
+       "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+       "delivery": "push (subscription → /v2/op/notify)"
+      },
+      {
+       "type": "InventoryLevel",
+       "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+       "delivery": "pull (registration → /v2/op/query)"
+      }
+     ],
+     "policy": {
+      "purpose": "planejamento-producao",
+      "allowRedistribution": false,
+      "allowedAttrs": [
+       "partNumber",
+       "quantityReady",
+       "qualityStatus",
+       "estimatedArrival",
+       "productionOrderRef",
+       "dateObserved"
+      ],
+      "ttlMinutes": 15,
+      "pullAttrs": [
+       "partNumber",
+       "stockOnHand",
+       "safetyStock",
+       "coverageDays"
+      ]
+     }
+    }
+   ],
+   "kind": "control",
+   "seq": 167,
+   "ts": 1791037962.3600352,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 24
+  },
+  {
+   "rid": "connector-montadora-0ccb7819",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/negotiate",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "assetId": "SupplyLot-BAT-72KWH",
+    "consumerId": "connector-montadora"
+   },
+   "kind": "control",
+   "note": "negociação: aceita política 'planejamento-producao'",
+   "seq": 168,
+   "ts": 1791037962.360061,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 24
+  },
+  {
+   "rid": "connector-montadora-0ccb7819",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/negotiate",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "agreementId": "995f6e02-e083-4e37-b237-5f0fde512471",
+    "assetId": "SupplyLot-BAT-72KWH",
+    "providerId": "connector-baterias",
+    "providerPid": "baterias",
+    "consumerId": "connector-montadora",
+    "consumerPid": "montadora",
+    "assets": {
+     "push": {
+      "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+      "type": "SupplyLot"
+     },
+     "pull": {
+      "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+      "type": "InventoryLevel",
+      "attrs": [
+       "partNumber",
+       "stockOnHand",
+       "safetyStock",
+       "coverageDays"
+      ]
+     }
+    },
+    "policy": {
+     "purpose": "planejamento-producao",
+     "allowRedistribution": false,
+     "allowedAttrs": [
+      "partNumber",
+      "quantityReady",
+      "qualityStatus",
+      "estimatedArrival",
+      "productionOrderRef",
+      "dateObserved"
+     ],
+     "expiresAt": "2026-10-03T14:47:42.362Z"
+    },
+    "issuedAt": "2026-10-03T14:32:42.362Z",
+    "status": "active"
+   },
+   "kind": "control",
+   "seq": 169,
+   "ts": 1791037962.362763,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 26
+  },
+  {
+   "rid": "connector-montadora-a757081c",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/contract/request",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "agreementId": "995f6e02-e083-4e37-b237-5f0fde512471",
+    "assetId": "SupplyLot-BAT-72KWH",
+    "providerId": "connector-baterias",
+    "providerPid": "baterias",
+    "consumerId": "connector-montadora",
+    "consumerPid": "montadora",
+    "assets": {
+     "push": {
+      "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+      "type": "SupplyLot"
+     },
+     "pull": {
+      "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+      "type": "InventoryLevel",
+      "attrs": [
+       "partNumber",
+       "stockOnHand",
+       "safetyStock",
+       "coverageDays"
+      ]
+     }
+    },
+    "policy": {
+     "purpose": "planejamento-producao",
+     "allowRedistribution": false,
+     "allowedAttrs": [
+      "partNumber",
+      "quantityReady",
+      "qualityStatus",
+      "estimatedArrival",
+      "productionOrderRef",
+      "dateObserved"
+     ],
+     "expiresAt": "2026-10-03T14:47:42.362Z"
+    },
+    "issuedAt": "2026-10-03T14:32:42.362Z",
+    "status": "active"
+   },
+   "kind": "sim",
+   "seq": 170,
+   "ts": 1791037962.362894,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 27
+  },
+  {
+   "rid": "connector-montadora-933cf3e9",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/contract/request",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E1",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "providerId": "connector-assentos"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 171,
+   "ts": 1791037962.365317,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 29
+  },
+  {
+   "rid": "connector-montadora-0f7bcb60",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "connector-assentos",
+   "method": "GET",
+   "path": "/catalog",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-montadora"
+   },
+   "body": null,
+   "kind": "control",
+   "note": "descoberta: lê o catálogo do provedor",
+   "seq": 172,
+   "ts": 1791037962.365477,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 29
+  },
+  {
+   "rid": "connector-montadora-0f7bcb60",
+   "phase": "res",
+   "from": "connector-assentos",
+   "to": "connector-montadora",
+   "method": "GET",
+   "path": "/catalog",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": [
+    {
+     "assetId": "SupplyLot-SEAT-JIS",
+     "connectorId": "connector-assentos",
+     "participant": "Fornecedor Tier-1 de Assentos (JIS)",
+     "description": "Sequenciamento JIS de assentos (push) e nivel de estoque (pull sob demanda)",
+     "entities": [
+      {
+       "type": "SupplyLot",
+       "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+       "delivery": "push (subscription → /v2/op/notify)"
+      },
+      {
+       "type": "InventoryLevel",
+       "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+       "delivery": "pull (registration → /v2/op/query)"
+      }
+     ],
+     "policy": {
+      "purpose": "planejamento-producao",
+      "allowRedistribution": false,
+      "allowedAttrs": [
+       "partNumber",
+       "quantityReady",
+       "sequenceNumber",
+       "qualityStatus",
+       "estimatedArrival",
+       "productionOrderRef",
+       "dateObserved"
+      ],
+      "ttlMinutes": 15,
+      "pullAttrs": [
+       "partNumber",
+       "stockOnHand",
+       "safetyStock",
+       "coverageDays"
+      ]
+     }
+    }
+   ],
+   "kind": "control",
+   "seq": 173,
+   "ts": 1791037962.367976,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 32
+  },
+  {
+   "rid": "connector-montadora-0c920fbf",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/negotiate",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "assetId": "SupplyLot-SEAT-JIS",
+    "consumerId": "connector-montadora"
+   },
+   "kind": "control",
+   "note": "negociação: aceita política 'planejamento-producao'",
+   "seq": 174,
+   "ts": 1791037962.367998,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 32
+  },
+  {
+   "rid": "connector-montadora-0c920fbf",
+   "phase": "res",
+   "from": "connector-assentos",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/negotiate",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "agreementId": "ab801917-215d-4214-ac4c-64cefecc4cc5",
+    "assetId": "SupplyLot-SEAT-JIS",
+    "providerId": "connector-assentos",
+    "providerPid": "assentos",
+    "consumerId": "connector-montadora",
+    "consumerPid": "montadora",
+    "assets": {
+     "push": {
+      "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+      "type": "SupplyLot"
+     },
+     "pull": {
+      "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+      "type": "InventoryLevel",
+      "attrs": [
+       "partNumber",
+       "stockOnHand",
+       "safetyStock",
+       "coverageDays"
+      ]
+     }
+    },
+    "policy": {
+     "purpose": "planejamento-producao",
+     "allowRedistribution": false,
+     "allowedAttrs": [
+      "partNumber",
+      "quantityReady",
+      "sequenceNumber",
+      "qualityStatus",
+      "estimatedArrival",
+      "productionOrderRef",
+      "dateObserved"
+     ],
+     "expiresAt": "2026-10-03T14:47:42.372Z"
+    },
+    "issuedAt": "2026-10-03T14:32:42.372Z",
+    "status": "active"
+   },
+   "kind": "control",
+   "seq": 175,
+   "ts": 1791037962.372642,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 36
+  },
+  {
+   "rid": "connector-montadora-933cf3e9",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/contract/request",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "agreementId": "ab801917-215d-4214-ac4c-64cefecc4cc5",
+    "assetId": "SupplyLot-SEAT-JIS",
+    "providerId": "connector-assentos",
+    "providerPid": "assentos",
+    "consumerId": "connector-montadora",
+    "consumerPid": "montadora",
+    "assets": {
+     "push": {
+      "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+      "type": "SupplyLot"
+     },
+     "pull": {
+      "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+      "type": "InventoryLevel",
+      "attrs": [
+       "partNumber",
+       "stockOnHand",
+       "safetyStock",
+       "coverageDays"
+      ]
+     }
+    },
+    "policy": {
+     "purpose": "planejamento-producao",
+     "allowRedistribution": false,
+     "allowedAttrs": [
+      "partNumber",
+      "quantityReady",
+      "sequenceNumber",
+      "qualityStatus",
+      "estimatedArrival",
+      "productionOrderRef",
+      "dateObserved"
+     ],
+     "expiresAt": "2026-10-03T14:47:42.372Z"
+    },
+    "issuedAt": "2026-10-03T14:32:42.372Z",
+    "status": "active"
+   },
+   "kind": "sim",
+   "seq": 176,
+   "ts": 1791037962.372766,
+   "connector": "connector-montadora",
+   "stage": "E1",
+   "t": 36
+  },
+  {
+   "rid": "connector-baterias-91a6ce2c",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/contract/request",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E1",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "providerId": "connector-montadora"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 91,
+   "ts": 1791037962.375137,
+   "connector": "connector-baterias",
+   "stage": "E1",
+   "t": 39
+  },
+  {
+   "rid": "connector-baterias-0d11b59b",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "connector-montadora",
+   "method": "GET",
+   "path": "/catalog",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-baterias"
+   },
+   "body": null,
+   "kind": "control",
+   "note": "descoberta: lê o catálogo do provedor",
+   "seq": 92,
+   "ts": 1791037962.375307,
+   "connector": "connector-baterias",
+   "stage": "E1",
+   "t": 39
+  },
+  {
+   "rid": "connector-baterias-0d11b59b",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "connector-baterias",
+   "method": "GET",
+   "path": "/catalog",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": [
+    {
+     "assetId": "ProductionOrder",
+     "connectorId": "connector-montadora",
+     "participant": "Montadora (OEM)",
+     "description": "Programacao de producao (call-off JIT/JIS) enviada aos fornecedores",
+     "entities": [
+      {
+       "type": "ProductionOrder",
+       "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+       "delivery": "push (subscription → /v2/op/notify)"
+      }
+     ],
+     "policy": {
+      "purpose": "atendimento-programacao-producao",
+      "allowRedistribution": false,
+      "allowedAttrs": [
+       "vehicleModel",
+       "productionLine",
+       "plannedUnits",
+       "requiredParts",
+       "status",
+       "dateObserved"
+      ],
+      "ttlMinutes": 15,
+      "pullAttrs": []
+     }
+    }
+   ],
+   "kind": "control",
+   "seq": 93,
+   "ts": 1791037962.377723,
+   "connector": "connector-baterias",
+   "stage": "E1",
+   "t": 41
+  },
+  {
+   "rid": "connector-baterias-aef54f88",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/negotiate",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "assetId": "ProductionOrder",
+    "consumerId": "connector-baterias"
+   },
+   "kind": "control",
+   "note": "negociação: aceita política 'atendimento-programacao-producao'",
+   "seq": 94,
+   "ts": 1791037962.377742,
+   "connector": "connector-baterias",
+   "stage": "E1",
+   "t": 41
+  },
+  {
+   "rid": "connector-baterias-aef54f88",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/negotiate",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "agreementId": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0",
+    "assetId": "ProductionOrder",
+    "providerId": "connector-montadora",
+    "providerPid": "montadora",
+    "consumerId": "connector-baterias",
+    "consumerPid": "baterias",
+    "assets": {
+     "push": {
+      "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "type": "ProductionOrder"
+     },
+     "pull": null
+    },
+    "policy": {
+     "purpose": "atendimento-programacao-producao",
+     "allowRedistribution": false,
+     "allowedAttrs": [
+      "vehicleModel",
+      "productionLine",
+      "plannedUnits",
+      "requiredParts",
+      "status",
+      "dateObserved"
+     ],
+     "expiresAt": "2026-10-03T14:47:42.379Z"
+    },
+    "issuedAt": "2026-10-03T14:32:42.379Z",
+    "status": "active"
+   },
+   "kind": "control",
+   "seq": 95,
+   "ts": 1791037962.3821561,
+   "connector": "connector-baterias",
+   "stage": "E1",
+   "t": 46
+  },
+  {
+   "rid": "connector-baterias-91a6ce2c",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/contract/request",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "agreementId": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0",
+    "assetId": "ProductionOrder",
+    "providerId": "connector-montadora",
+    "providerPid": "montadora",
+    "consumerId": "connector-baterias",
+    "consumerPid": "baterias",
+    "assets": {
+     "push": {
+      "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "type": "ProductionOrder"
+     },
+     "pull": null
+    },
+    "policy": {
+     "purpose": "atendimento-programacao-producao",
+     "allowRedistribution": false,
+     "allowedAttrs": [
+      "vehicleModel",
+      "productionLine",
+      "plannedUnits",
+      "requiredParts",
+      "status",
+      "dateObserved"
+     ],
+     "expiresAt": "2026-10-03T14:47:42.379Z"
+    },
+    "issuedAt": "2026-10-03T14:32:42.379Z",
+    "status": "active"
+   },
+   "kind": "sim",
+   "seq": 96,
+   "ts": 1791037962.382277,
+   "connector": "connector-baterias",
+   "stage": "E1",
+   "t": 46
+  },
+  {
+   "rid": "connector-assentos-e25f52f5",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/contract/request",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E1",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "providerId": "connector-montadora"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 75,
+   "ts": 1791037962.384786,
+   "connector": "connector-assentos",
+   "stage": "E1",
+   "t": 48
+  },
+  {
+   "rid": "connector-assentos-57c8d38d",
+   "phase": "req",
+   "from": "connector-assentos",
+   "to": "connector-montadora",
+   "method": "GET",
+   "path": "/catalog",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-assentos"
+   },
+   "body": null,
+   "kind": "control",
+   "note": "descoberta: lê o catálogo do provedor",
+   "seq": 76,
+   "ts": 1791037962.3849542,
+   "connector": "connector-assentos",
+   "stage": "E1",
+   "t": 49
+  },
+  {
+   "rid": "connector-assentos-57c8d38d",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "connector-assentos",
+   "method": "GET",
+   "path": "/catalog",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": [
+    {
+     "assetId": "ProductionOrder",
+     "connectorId": "connector-montadora",
+     "participant": "Montadora (OEM)",
+     "description": "Programacao de producao (call-off JIT/JIS) enviada aos fornecedores",
+     "entities": [
+      {
+       "type": "ProductionOrder",
+       "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+       "delivery": "push (subscription → /v2/op/notify)"
+      }
+     ],
+     "policy": {
+      "purpose": "atendimento-programacao-producao",
+      "allowRedistribution": false,
+      "allowedAttrs": [
+       "vehicleModel",
+       "productionLine",
+       "plannedUnits",
+       "requiredParts",
+       "status",
+       "dateObserved"
+      ],
+      "ttlMinutes": 15,
+      "pullAttrs": []
+     }
+    }
+   ],
+   "kind": "control",
+   "seq": 77,
+   "ts": 1791037962.387573,
+   "connector": "connector-assentos",
+   "stage": "E1",
+   "t": 51
+  },
+  {
+   "rid": "connector-assentos-1d086559",
+   "phase": "req",
+   "from": "connector-assentos",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/negotiate",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-assentos",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "assetId": "ProductionOrder",
+    "consumerId": "connector-assentos"
+   },
+   "kind": "control",
+   "note": "negociação: aceita política 'atendimento-programacao-producao'",
+   "seq": 78,
+   "ts": 1791037962.3875918,
+   "connector": "connector-assentos",
+   "stage": "E1",
+   "t": 51
+  },
+  {
+   "rid": "connector-assentos-1d086559",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/negotiate",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "agreementId": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa",
+    "assetId": "ProductionOrder",
+    "providerId": "connector-montadora",
+    "providerPid": "montadora",
+    "consumerId": "connector-assentos",
+    "consumerPid": "assentos",
+    "assets": {
+     "push": {
+      "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "type": "ProductionOrder"
+     },
+     "pull": null
+    },
+    "policy": {
+     "purpose": "atendimento-programacao-producao",
+     "allowRedistribution": false,
+     "allowedAttrs": [
+      "vehicleModel",
+      "productionLine",
+      "plannedUnits",
+      "requiredParts",
+      "status",
+      "dateObserved"
+     ],
+     "expiresAt": "2026-10-03T14:47:42.389Z"
+    },
+    "issuedAt": "2026-10-03T14:32:42.389Z",
+    "status": "active"
+   },
+   "kind": "control",
+   "seq": 79,
+   "ts": 1791037962.390196,
+   "connector": "connector-assentos",
+   "stage": "E1",
+   "t": 54
+  },
+  {
+   "rid": "connector-assentos-e25f52f5",
+   "phase": "res",
+   "from": "connector-assentos",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/contract/request",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "agreementId": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa",
+    "assetId": "ProductionOrder",
+    "providerId": "connector-montadora",
+    "providerPid": "montadora",
+    "consumerId": "connector-assentos",
+    "consumerPid": "assentos",
+    "assets": {
+     "push": {
+      "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "type": "ProductionOrder"
+     },
+     "pull": null
+    },
+    "policy": {
+     "purpose": "atendimento-programacao-producao",
+     "allowRedistribution": false,
+     "allowedAttrs": [
+      "vehicleModel",
+      "productionLine",
+      "plannedUnits",
+      "requiredParts",
+      "status",
+      "dateObserved"
+     ],
+     "expiresAt": "2026-10-03T14:47:42.389Z"
+    },
+    "issuedAt": "2026-10-03T14:32:42.389Z",
+    "status": "active"
+   },
+   "kind": "sim",
+   "seq": 80,
+   "ts": 1791037962.390314,
+   "connector": "connector-assentos",
+   "stage": "E1",
+   "t": 54
+  },
+  {
+   "rid": "connector-montadora-bdba2cd5",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/start",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E2",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "agreementId": "995f6e02-e083-4e37-b237-5f0fde512471"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 177,
+   "ts": 1791037962.392677,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 56
+  },
+  {
+   "rid": "connector-montadora-9d5878ca",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/federation/subscribe",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "agreementId": "995f6e02-e083-4e37-b237-5f0fde512471"
+   },
+   "kind": "control",
+   "note": "pede ao provedor que assine o Orion dele em nome deste acordo",
+   "seq": 178,
+   "ts": 1791037962.392826,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 56
+  },
+  {
+   "rid": "connector-baterias-34661acc",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "orion-baterias",
+   "method": "POST",
+   "path": "/v2/subscriptions",
+   "headers": {
+    "Fiware-ServicePath": "/baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "description": "federacao push 995f6e02 -> connector-montadora",
+    "subject": {
+     "entities": [
+      {
+       "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+       "type": "SupplyLot"
+      }
+     ]
+    },
+    "notification": {
+     "http": {
+      "url": "http://connector-baterias:8080/federation/egress/995f6e02-e083-4e37-b237-5f0fde512471"
+     },
+     "attrsFormat": "normalized"
+    },
+    "expires": "2026-10-03T14:47:42.362Z"
+   },
+   "kind": "ngsi",
+   "note": "subscription aponta para o egress do próprio conector (não para o outro Orion)",
+   "seq": 97,
+   "ts": 1791037962.3952901,
+   "connector": "connector-baterias",
+   "stage": "E2",
+   "t": 59
+  },
+  {
+   "rid": "connector-baterias-34661acc",
+   "phase": "res",
+   "from": "orion-baterias",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/v2/subscriptions",
+   "status": 201,
+   "headers": {
+    "location": "/v2/subscriptions/34d8af15307a42819abb7ab5"
+   },
+   "body": null,
+   "kind": "ngsi",
+   "seq": 98,
+   "ts": 1791037962.3977559,
+   "connector": "connector-baterias",
+   "stage": "E2",
+   "t": 61
+  },
+  {
+   "rid": "connector-montadora-9d5878ca",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/subscribe",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "34d8af15307a42819abb7ab5",
+    "notifyUrl": "http://connector-baterias:8080/federation/egress/995f6e02-e083-4e37-b237-5f0fde512471",
+    "expires": "2026-10-03T14:47:42.362Z"
+   },
+   "kind": "control",
+   "seq": 179,
+   "ts": 1791037962.398027,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 62
+  },
+  {
+   "rid": "connector-montadora-f18ddbd8",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/v2/registrations",
+   "headers": {
+    "Fiware-ServicePath": "/federado/baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "description": "federacao pull 995f6e02 <- connector-baterias",
+    "dataProvided": {
+     "entities": [
+      {
+       "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+       "type": "InventoryLevel"
+      }
+     ],
+     "attrs": [
+      "partNumber",
+      "stockOnHand",
+      "safetyStock",
+      "coverageDays"
+     ]
+    },
+    "provider": {
+     "http": {
+      "url": "http://connector-montadora:8080/federation/forward/995f6e02-e083-4e37-b237-5f0fde512471/v2"
+     },
+     "supportedForwardingMode": "query"
+    }
+   },
+   "kind": "ngsi",
+   "note": "registra o provedor (via este conector) como context provider no Orion local",
+   "seq": 180,
+   "ts": 1791037962.398049,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 62
+  },
+  {
+   "rid": "connector-montadora-f18ddbd8",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/v2/registrations",
+   "status": 201,
+   "headers": {
+    "location": "/v2/registrations/bd2c5872d6a24af882e6d67a"
+   },
+   "body": null,
+   "kind": "ngsi",
+   "seq": 181,
+   "ts": 1791037962.400511,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 64
+  },
+  {
+   "rid": "connector-montadora-bdba2cd5",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/federation/start",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "subscription": {
+     "subscriptionId": "34d8af15307a42819abb7ab5",
+     "notifyUrl": "http://connector-baterias:8080/federation/egress/995f6e02-e083-4e37-b237-5f0fde512471",
+     "expires": "2026-10-03T14:47:42.362Z"
+    },
+    "registrationId": "bd2c5872d6a24af882e6d67a"
+   },
+   "kind": "sim",
+   "seq": 182,
+   "ts": 1791037962.4005919,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 64
+  },
+  {
+   "rid": "connector-montadora-d5a6e5fe",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/start",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E2",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "agreementId": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 183,
+   "ts": 1791037962.404292,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 68
+  },
+  {
+   "rid": "connector-montadora-c6c112dc",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/federation/subscribe",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "agreementId": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+   },
+   "kind": "control",
+   "note": "pede ao provedor que assine o Orion dele em nome deste acordo",
+   "seq": 184,
+   "ts": 1791037962.404439,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 68
+  },
+  {
+   "rid": "connector-assentos-93acf2e3",
+   "phase": "req",
+   "from": "connector-assentos",
+   "to": "orion-assentos",
+   "method": "POST",
+   "path": "/v2/subscriptions",
+   "headers": {
+    "Fiware-ServicePath": "/assentos",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "description": "federacao push ab801917 -> connector-montadora",
+    "subject": {
+     "entities": [
+      {
+       "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+       "type": "SupplyLot"
+      }
+     ]
+    },
+    "notification": {
+     "http": {
+      "url": "http://connector-assentos:8080/federation/egress/ab801917-215d-4214-ac4c-64cefecc4cc5"
+     },
+     "attrsFormat": "normalized"
+    },
+    "expires": "2026-10-03T14:47:42.372Z"
+   },
+   "kind": "ngsi",
+   "note": "subscription aponta para o egress do próprio conector (não para o outro Orion)",
+   "seq": 81,
+   "ts": 1791037962.406695,
+   "connector": "connector-assentos",
+   "stage": "E2",
+   "t": 70
+  },
+  {
+   "rid": "connector-assentos-93acf2e3",
+   "phase": "res",
+   "from": "orion-assentos",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/v2/subscriptions",
+   "status": 201,
+   "headers": {
+    "location": "/v2/subscriptions/833987d9db3f4be5a1662173"
+   },
+   "body": null,
+   "kind": "ngsi",
+   "seq": 82,
+   "ts": 1791037962.411432,
+   "connector": "connector-assentos",
+   "stage": "E2",
+   "t": 75
+  },
+  {
+   "rid": "connector-montadora-c6c112dc",
+   "phase": "res",
+   "from": "connector-assentos",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/subscribe",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "833987d9db3f4be5a1662173",
+    "notifyUrl": "http://connector-assentos:8080/federation/egress/ab801917-215d-4214-ac4c-64cefecc4cc5",
+    "expires": "2026-10-03T14:47:42.372Z"
+   },
+   "kind": "control",
+   "seq": 185,
+   "ts": 1791037962.411697,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 75
+  },
+  {
+   "rid": "connector-montadora-f8b1db5e",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/v2/registrations",
+   "headers": {
+    "Fiware-ServicePath": "/federado/assentos",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "description": "federacao pull ab801917 <- connector-assentos",
+    "dataProvided": {
+     "entities": [
+      {
+       "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+       "type": "InventoryLevel"
+      }
+     ],
+     "attrs": [
+      "partNumber",
+      "stockOnHand",
+      "safetyStock",
+      "coverageDays"
+     ]
+    },
+    "provider": {
+     "http": {
+      "url": "http://connector-montadora:8080/federation/forward/ab801917-215d-4214-ac4c-64cefecc4cc5/v2"
+     },
+     "supportedForwardingMode": "query"
+    }
+   },
+   "kind": "ngsi",
+   "note": "registra o provedor (via este conector) como context provider no Orion local",
+   "seq": 186,
+   "ts": 1791037962.411715,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 75
+  },
+  {
+   "rid": "connector-montadora-f8b1db5e",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/v2/registrations",
+   "status": 201,
+   "headers": {
+    "location": "/v2/registrations/185ecff693e14e9588731e90"
+   },
+   "body": null,
+   "kind": "ngsi",
+   "seq": 187,
+   "ts": 1791037962.4146008,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 78
+  },
+  {
+   "rid": "connector-montadora-d5a6e5fe",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/federation/start",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "subscription": {
+     "subscriptionId": "833987d9db3f4be5a1662173",
+     "notifyUrl": "http://connector-assentos:8080/federation/egress/ab801917-215d-4214-ac4c-64cefecc4cc5",
+     "expires": "2026-10-03T14:47:42.372Z"
+    },
+    "registrationId": "185ecff693e14e9588731e90"
+   },
+   "kind": "sim",
+   "seq": 188,
+   "ts": 1791037962.414685,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 78
+  },
+  {
+   "rid": "connector-baterias-5fdbb689",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/federation/start",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E2",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "agreementId": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 99,
+   "ts": 1791037962.417124,
+   "connector": "connector-baterias",
+   "stage": "E2",
+   "t": 81
+  },
+  {
+   "rid": "connector-baterias-d5069825",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/subscribe",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "agreementId": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+   },
+   "kind": "control",
+   "note": "pede ao provedor que assine o Orion dele em nome deste acordo",
+   "seq": 100,
+   "ts": 1791037962.417325,
+   "connector": "connector-baterias",
+   "stage": "E2",
+   "t": 81
+  },
+  {
+   "rid": "connector-montadora-70531565",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/v2/subscriptions",
+   "headers": {
+    "Fiware-ServicePath": "/montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "description": "federacao push 2ac811f9 -> connector-baterias",
+    "subject": {
+     "entities": [
+      {
+       "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+       "type": "ProductionOrder"
+      }
+     ]
+    },
+    "notification": {
+     "http": {
+      "url": "http://connector-montadora:8080/federation/egress/2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+     },
+     "attrsFormat": "normalized"
+    },
+    "expires": "2026-10-03T14:47:42.379Z"
+   },
+   "kind": "ngsi",
+   "note": "subscription aponta para o egress do próprio conector (não para o outro Orion)",
+   "seq": 189,
+   "ts": 1791037962.419638,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 83
+  },
+  {
+   "rid": "connector-montadora-70531565",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/v2/subscriptions",
+   "status": 201,
+   "headers": {
+    "location": "/v2/subscriptions/805d9e2b6d1b4ca382ad0c69"
+   },
+   "body": null,
+   "kind": "ngsi",
+   "seq": 190,
+   "ts": 1791037962.421988,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 86
+  },
+  {
+   "rid": "connector-baterias-d5069825",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/federation/subscribe",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "805d9e2b6d1b4ca382ad0c69",
+    "notifyUrl": "http://connector-montadora:8080/federation/egress/2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0",
+    "expires": "2026-10-03T14:47:42.379Z"
+   },
+   "kind": "control",
+   "seq": 101,
+   "ts": 1791037962.4222841,
+   "connector": "connector-baterias",
+   "stage": "E2",
+   "t": 86
+  },
+  {
+   "rid": "connector-baterias-5fdbb689",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/federation/start",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "subscription": {
+     "subscriptionId": "805d9e2b6d1b4ca382ad0c69",
+     "notifyUrl": "http://connector-montadora:8080/federation/egress/2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0",
+     "expires": "2026-10-03T14:47:42.379Z"
+    }
+   },
+   "kind": "sim",
+   "seq": 102,
+   "ts": 1791037962.4223738,
+   "connector": "connector-baterias",
+   "stage": "E2",
+   "t": 86
+  },
+  {
+   "rid": "connector-assentos-bae89f78",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/federation/start",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E2",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "agreementId": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 83,
+   "ts": 1791037962.424639,
+   "connector": "connector-assentos",
+   "stage": "E2",
+   "t": 88
+  },
+  {
+   "rid": "connector-assentos-e2a602fb",
+   "phase": "req",
+   "from": "connector-assentos",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/subscribe",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-assentos",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "agreementId": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+   },
+   "kind": "control",
+   "note": "pede ao provedor que assine o Orion dele em nome deste acordo",
+   "seq": 84,
+   "ts": 1791037962.424824,
+   "connector": "connector-assentos",
+   "stage": "E2",
+   "t": 88
+  },
+  {
+   "rid": "connector-montadora-5380ffba",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/v2/subscriptions",
+   "headers": {
+    "Fiware-ServicePath": "/montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "description": "federacao push 6ebea52c -> connector-assentos",
+    "subject": {
+     "entities": [
+      {
+       "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+       "type": "ProductionOrder"
+      }
+     ]
+    },
+    "notification": {
+     "http": {
+      "url": "http://connector-montadora:8080/federation/egress/6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+     },
+     "attrsFormat": "normalized"
+    },
+    "expires": "2026-10-03T14:47:42.389Z"
+   },
+   "kind": "ngsi",
+   "note": "subscription aponta para o egress do próprio conector (não para o outro Orion)",
+   "seq": 191,
+   "ts": 1791037962.427207,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 91
+  },
+  {
+   "rid": "connector-montadora-5380ffba",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/v2/subscriptions",
+   "status": 201,
+   "headers": {
+    "location": "/v2/subscriptions/125b3c5a3272443ca2686d21"
+   },
+   "body": null,
+   "kind": "ngsi",
+   "seq": 192,
+   "ts": 1791037962.4296792,
+   "connector": "connector-montadora",
+   "stage": "E2",
+   "t": 93
+  },
+  {
+   "rid": "connector-assentos-e2a602fb",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/federation/subscribe",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "125b3c5a3272443ca2686d21",
+    "notifyUrl": "http://connector-montadora:8080/federation/egress/6ebea52c-2e9e-4346-adbc-6cf71b8e7baa",
+    "expires": "2026-10-03T14:47:42.389Z"
+   },
+   "kind": "control",
+   "seq": 85,
+   "ts": 1791037962.4299378,
+   "connector": "connector-assentos",
+   "stage": "E2",
+   "t": 94
+  },
+  {
+   "rid": "connector-assentos-bae89f78",
+   "phase": "res",
+   "from": "connector-assentos",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/federation/start",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "subscription": {
+     "subscriptionId": "125b3c5a3272443ca2686d21",
+     "notifyUrl": "http://connector-montadora:8080/federation/egress/6ebea52c-2e9e-4346-adbc-6cf71b8e7baa",
+     "expires": "2026-10-03T14:47:42.389Z"
+    }
+   },
+   "kind": "sim",
+   "seq": 86,
+   "ts": 1791037962.4300249,
+   "connector": "connector-assentos",
+   "stage": "E2",
+   "t": 94
+  },
+  {
+   "rid": "connector-baterias-16948abc",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/simulate/update",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E3",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "target": "push"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 103,
+   "ts": 1791037962.432332,
+   "connector": "connector-baterias",
+   "stage": "E3",
+   "t": 96
+  },
+  {
+   "rid": "connector-baterias-1be3806c",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "orion-baterias",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:SupplyLot:baterias:L-2026-0412/attrs?type=SupplyLot",
+   "headers": {
+    "Fiware-ServicePath": "/baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "quantityReady": {
+     "type": "Integer",
+     "value": 40
+    },
+    "qualityStatus": {
+     "type": "Text",
+     "value": "aprovado"
+    },
+    "dateObserved": {
+     "type": "DateTime",
+     "value": "2026-10-03T14:32:42.432Z"
+    }
+   },
+   "kind": "ngsi",
+   "note": "MES/ERP interno atualiza SupplyLot no Orion local",
+   "seq": 104,
+   "ts": 1791037962.432522,
+   "connector": "connector-baterias",
+   "stage": "E3",
+   "t": 96
+  },
+  {
+   "rid": "connector-baterias-1be3806c",
+   "phase": "res",
+   "from": "orion-baterias",
+   "to": "connector-baterias",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:SupplyLot:baterias:L-2026-0412/attrs?type=SupplyLot",
+   "status": 204,
+   "headers": {},
+   "body": null,
+   "kind": "ngsi",
+   "seq": 105,
+   "ts": 1791037962.43504,
+   "connector": "connector-baterias",
+   "stage": "E3",
+   "t": 99
+  },
+  {
+   "rid": "connector-baterias-16948abc",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/simulate/update",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "updated": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+    "attrs": {
+     "quantityReady": 40,
+     "qualityStatus": "aprovado",
+     "dateObserved": "2026-10-03T14:32:42.432Z"
+    }
+   },
+   "kind": "sim",
+   "seq": 106,
+   "ts": 1791037962.435135,
+   "connector": "connector-baterias",
+   "stage": "E3",
+   "t": 99
+  },
+  {
+   "rid": "connector-baterias-8a41ec68",
+   "phase": "req",
+   "from": "orion-baterias",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/federation/egress/995f6e02-e083-4e37-b237-5f0fde512471",
+   "headers": {
+    "Content-Type": "application/json",
+    "Fiware-Servicepath": "/baterias",
+    "Ngsiv2-Attrsformat": "normalized",
+    "Fiware-Correlator": "451ef7ff-2942-48a4-95ef-4cc6318877b0"
+   },
+   "body": {
+    "subscriptionId": "34d8af15307a42819abb7ab5",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+      "type": "SupplyLot",
+      "partNumber": {
+       "type": "Text",
+       "value": "BAT-72KWH",
+       "metadata": {}
+      },
+      "quantityReady": {
+       "type": "Integer",
+       "value": 40,
+       "metadata": {}
+      },
+      "qualityStatus": {
+       "type": "Text",
+       "value": "aprovado",
+       "metadata": {}
+      },
+      "estimatedArrival": {
+       "type": "DateTime",
+       "value": "2026-10-04T06:00:00.000Z",
+       "metadata": {}
+      },
+      "productionOrderRef": {
+       "type": "Relationship",
+       "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+       "metadata": {}
+      },
+      "unitCost": {
+       "type": "Number",
+       "value": 4850.0,
+       "metadata": {}
+      },
+      "cellSupplier": {
+       "type": "Text",
+       "value": "fornecedor-celulas-tier2",
+       "metadata": {}
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:42.432Z",
+       "metadata": {}
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "notificação/forwarding do Orion local",
+   "seq": 107,
+   "ts": 1791037962.437387,
+   "connector": "connector-baterias",
+   "stage": "E3",
+   "t": 101
+  },
+  {
+   "rid": "connector-baterias-33beccb3",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/ingress/995f6e02-e083-4e37-b237-5f0fde512471",
+   "headers": {
+    "Ngsiv2-AttrsFormat": "normalized",
+    "X-Agreement-Id": "995f6e02-e083-4e37-b237-5f0fde512471",
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "34d8af15307a42819abb7ab5",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+      "type": "SupplyLot",
+      "partNumber": {
+       "type": "Text",
+       "value": "BAT-72KWH",
+       "metadata": {}
+      },
+      "quantityReady": {
+       "type": "Integer",
+       "value": 40,
+       "metadata": {}
+      },
+      "qualityStatus": {
+       "type": "Text",
+       "value": "aprovado",
+       "metadata": {}
+      },
+      "estimatedArrival": {
+       "type": "DateTime",
+       "value": "2026-10-04T06:00:00.000Z",
+       "metadata": {}
+      },
+      "productionOrderRef": {
+       "type": "Relationship",
+       "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+       "metadata": {}
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:42.432Z",
+       "metadata": {}
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "saída soberana: removidos ['cellSupplier', 'unitCost']",
+   "seq": 108,
+   "ts": 1791037962.4374678,
+   "connector": "connector-baterias",
+   "stage": "E3",
+   "t": 101
+  },
+  {
+   "rid": "connector-montadora-98dba381",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/v2/op/notify",
+   "headers": {
+    "Fiware-ServicePath": "/federado/baterias",
+    "Ngsiv2-AttrsFormat": "normalized",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "34d8af15307a42819abb7ab5",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+      "type": "SupplyLot",
+      "partNumber": {
+       "type": "Text",
+       "value": "BAT-72KWH",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-baterias"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.362Z"
+        }
+       }
+      },
+      "quantityReady": {
+       "type": "Integer",
+       "value": 40,
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-baterias"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.362Z"
+        }
+       }
+      },
+      "qualityStatus": {
+       "type": "Text",
+       "value": "aprovado",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-baterias"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.362Z"
+        }
+       }
+      },
+      "estimatedArrival": {
+       "type": "DateTime",
+       "value": "2026-10-04T06:00:00.000Z",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-baterias"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.362Z"
+        }
+       }
+      },
+      "productionOrderRef": {
+       "type": "Relationship",
+       "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-baterias"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.362Z"
+        }
+       }
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:42.432Z",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-baterias"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.362Z"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "Orion local persiste a cópia federada (= /v2/op/update append) com metadados do acordo",
+   "seq": 193,
+   "ts": 1791037962.439666,
+   "connector": "connector-montadora",
+   "stage": "E3",
+   "t": 103
+  },
+  {
+   "rid": "connector-montadora-98dba381",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/v2/op/notify",
+   "status": 200,
+   "headers": {},
+   "body": null,
+   "kind": "fed-push",
+   "seq": 194,
+   "ts": 1791037962.443448,
+   "connector": "connector-montadora",
+   "stage": "E3",
+   "t": 107
+  },
+  {
+   "rid": "connector-baterias-33beccb3",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/federation/ingress/995f6e02-e083-4e37-b237-5f0fde512471",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "persistedIn": "/federado/baterias",
+    "entities": [
+     "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412"
+    ]
+   },
+   "kind": "fed-push",
+   "seq": 109,
+   "ts": 1791037962.443681,
+   "connector": "connector-baterias",
+   "stage": "E3",
+   "t": 107
+  },
+  {
+   "rid": "connector-baterias-8a41ec68",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "orion-baterias",
+   "method": "POST",
+   "path": "/federation/egress/995f6e02-e083-4e37-b237-5f0fde512471",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "forwardedTo": "connector-montadora",
+    "removedAttrs": [
+     "cellSupplier",
+     "unitCost"
+    ]
+   },
+   "kind": "fed-push",
+   "seq": 110,
+   "ts": 1791037962.443723,
+   "connector": "connector-baterias",
+   "stage": "E3",
+   "t": 107
+  },
+  {
+   "rid": "connector-assentos-ba6269cb",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/simulate/update",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E3",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "target": "push"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 87,
+   "ts": 1791037963.254129,
+   "connector": "connector-assentos",
+   "stage": "E3",
+   "t": 918
+  },
+  {
+   "rid": "connector-assentos-4a030709",
+   "phase": "req",
+   "from": "connector-assentos",
+   "to": "orion-assentos",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:SupplyLot:assentos:L-2026-0977/attrs?type=SupplyLot",
+   "headers": {
+    "Fiware-ServicePath": "/assentos",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "quantityReady": {
+     "type": "Integer",
+     "value": 80
+    },
+    "sequenceNumber": {
+     "type": "Integer",
+     "value": 1241
+    },
+    "dateObserved": {
+     "type": "DateTime",
+     "value": "2026-10-03T14:32:43.255Z"
+    }
+   },
+   "kind": "ngsi",
+   "note": "MES/ERP interno atualiza SupplyLot no Orion local",
+   "seq": 88,
+   "ts": 1791037963.255145,
+   "connector": "connector-assentos",
+   "stage": "E3",
+   "t": 919
+  },
+  {
+   "rid": "connector-assentos-4a030709",
+   "phase": "res",
+   "from": "orion-assentos",
+   "to": "connector-assentos",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:SupplyLot:assentos:L-2026-0977/attrs?type=SupplyLot",
+   "status": 204,
+   "headers": {},
+   "body": null,
+   "kind": "ngsi",
+   "seq": 89,
+   "ts": 1791037963.2620192,
+   "connector": "connector-assentos",
+   "stage": "E3",
+   "t": 926
+  },
+  {
+   "rid": "connector-assentos-ba6269cb",
+   "phase": "res",
+   "from": "connector-assentos",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/simulate/update",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "updated": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+    "attrs": {
+     "quantityReady": 80,
+     "sequenceNumber": 1241,
+     "dateObserved": "2026-10-03T14:32:43.255Z"
+    }
+   },
+   "kind": "sim",
+   "seq": 90,
+   "ts": 1791037963.2622569,
+   "connector": "connector-assentos",
+   "stage": "E3",
+   "t": 926
+  },
+  {
+   "rid": "connector-assentos-56f4d15b",
+   "phase": "req",
+   "from": "orion-assentos",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/federation/egress/ab801917-215d-4214-ac4c-64cefecc4cc5",
+   "headers": {
+    "Content-Type": "application/json",
+    "Fiware-Servicepath": "/assentos",
+    "Ngsiv2-Attrsformat": "normalized",
+    "Fiware-Correlator": "8faab798-9844-400c-8a03-d5dc7b306c9d"
+   },
+   "body": {
+    "subscriptionId": "833987d9db3f4be5a1662173",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+      "type": "SupplyLot",
+      "partNumber": {
+       "type": "Text",
+       "value": "SEAT-JIS-SUV-FR",
+       "metadata": {}
+      },
+      "quantityReady": {
+       "type": "Integer",
+       "value": 80,
+       "metadata": {}
+      },
+      "sequenceNumber": {
+       "type": "Integer",
+       "value": 1241,
+       "metadata": {}
+      },
+      "qualityStatus": {
+       "type": "Text",
+       "value": "aprovado",
+       "metadata": {}
+      },
+      "estimatedArrival": {
+       "type": "DateTime",
+       "value": "2026-10-04T05:30:00.000Z",
+       "metadata": {}
+      },
+      "productionOrderRef": {
+       "type": "Relationship",
+       "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+       "metadata": {}
+      },
+      "unitCost": {
+       "type": "Number",
+       "value": 1320.0,
+       "metadata": {}
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:43.255Z",
+       "metadata": {}
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "notificação/forwarding do Orion local",
+   "seq": 91,
+   "ts": 1791037963.267159,
+   "connector": "connector-assentos",
+   "stage": "E3",
+   "t": 931
+  },
+  {
+   "rid": "connector-assentos-82a597ca",
+   "phase": "req",
+   "from": "connector-assentos",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/ingress/ab801917-215d-4214-ac4c-64cefecc4cc5",
+   "headers": {
+    "Ngsiv2-AttrsFormat": "normalized",
+    "X-Agreement-Id": "ab801917-215d-4214-ac4c-64cefecc4cc5",
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-assentos",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "833987d9db3f4be5a1662173",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+      "type": "SupplyLot",
+      "partNumber": {
+       "type": "Text",
+       "value": "SEAT-JIS-SUV-FR",
+       "metadata": {}
+      },
+      "quantityReady": {
+       "type": "Integer",
+       "value": 80,
+       "metadata": {}
+      },
+      "sequenceNumber": {
+       "type": "Integer",
+       "value": 1241,
+       "metadata": {}
+      },
+      "qualityStatus": {
+       "type": "Text",
+       "value": "aprovado",
+       "metadata": {}
+      },
+      "estimatedArrival": {
+       "type": "DateTime",
+       "value": "2026-10-04T05:30:00.000Z",
+       "metadata": {}
+      },
+      "productionOrderRef": {
+       "type": "Relationship",
+       "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+       "metadata": {}
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:43.255Z",
+       "metadata": {}
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "saída soberana: removidos ['unitCost']",
+   "seq": 92,
+   "ts": 1791037963.267374,
+   "connector": "connector-assentos",
+   "stage": "E3",
+   "t": 931
+  },
+  {
+   "rid": "connector-montadora-bdf15a29",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/v2/op/notify",
+   "headers": {
+    "Fiware-ServicePath": "/federado/assentos",
+    "Ngsiv2-AttrsFormat": "normalized",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "833987d9db3f4be5a1662173",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+      "type": "SupplyLot",
+      "partNumber": {
+       "type": "Text",
+       "value": "SEAT-JIS-SUV-FR",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-assentos"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.372Z"
+        }
+       }
+      },
+      "quantityReady": {
+       "type": "Integer",
+       "value": 80,
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-assentos"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.372Z"
+        }
+       }
+      },
+      "sequenceNumber": {
+       "type": "Integer",
+       "value": 1241,
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-assentos"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.372Z"
+        }
+       }
+      },
+      "qualityStatus": {
+       "type": "Text",
+       "value": "aprovado",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-assentos"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.372Z"
+        }
+       }
+      },
+      "estimatedArrival": {
+       "type": "DateTime",
+       "value": "2026-10-04T05:30:00.000Z",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-assentos"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.372Z"
+        }
+       }
+      },
+      "productionOrderRef": {
+       "type": "Relationship",
+       "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-assentos"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.372Z"
+        }
+       }
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:43.255Z",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-assentos"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "planejamento-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.372Z"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "Orion local persiste a cópia federada (= /v2/op/update append) com metadados do acordo",
+   "seq": 195,
+   "ts": 1791037963.271971,
+   "connector": "connector-montadora",
+   "stage": "E3",
+   "t": 936
+  },
+  {
+   "rid": "connector-montadora-bdf15a29",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/v2/op/notify",
+   "status": 200,
+   "headers": {},
+   "body": null,
+   "kind": "fed-push",
+   "seq": 196,
+   "ts": 1791037963.276716,
+   "connector": "connector-montadora",
+   "stage": "E3",
+   "t": 940
+  },
+  {
+   "rid": "connector-assentos-82a597ca",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/federation/ingress/ab801917-215d-4214-ac4c-64cefecc4cc5",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "persistedIn": "/federado/assentos",
+    "entities": [
+     "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977"
+    ]
+   },
+   "kind": "fed-push",
+   "seq": 93,
+   "ts": 1791037963.277148,
+   "connector": "connector-assentos",
+   "stage": "E3",
+   "t": 941
+  },
+  {
+   "rid": "connector-assentos-56f4d15b",
+   "phase": "res",
+   "from": "connector-assentos",
+   "to": "orion-assentos",
+   "method": "POST",
+   "path": "/federation/egress/ab801917-215d-4214-ac4c-64cefecc4cc5",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "forwardedTo": "connector-montadora",
+    "removedAttrs": [
+     "unitCost"
+    ]
+   },
+   "kind": "fed-push",
+   "seq": 94,
+   "ts": 1791037963.277222,
+   "connector": "connector-assentos",
+   "stage": "E3",
+   "t": 941
+  },
+  {
+   "rid": "connector-montadora-dc4f343b",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/simulate/update",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E4",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "target": "push"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 197,
+   "ts": 1791037964.0816588,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1745
+  },
+  {
+   "rid": "connector-montadora-3053cf29",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003/attrs?type=ProductionOrder",
+   "headers": {
+    "Fiware-ServicePath": "/montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "plannedUnits": {
+     "type": "Integer",
+     "value": 48
+    },
+    "requiredParts": {
+     "type": "StructuredValue",
+     "value": {
+      "BAT-72KWH": 48,
+      "SEAT-JIS-SUV-FR": 96
+     }
+    },
+    "status": {
+     "type": "Text",
+     "value": "replanejada"
+    },
+    "dateObserved": {
+     "type": "DateTime",
+     "value": "2026-10-03T14:32:44.082Z"
+    }
+   },
+   "kind": "ngsi",
+   "note": "MES/ERP interno atualiza ProductionOrder no Orion local",
+   "seq": 198,
+   "ts": 1791037964.082526,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1746
+  },
+  {
+   "rid": "connector-montadora-3053cf29",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003/attrs?type=ProductionOrder",
+   "status": 204,
+   "headers": {},
+   "body": null,
+   "kind": "ngsi",
+   "seq": 199,
+   "ts": 1791037964.0897138,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1753
+  },
+  {
+   "rid": "connector-montadora-dc4f343b",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/simulate/update",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "updated": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+    "attrs": {
+     "plannedUnits": 48,
+     "requiredParts": {
+      "BAT-72KWH": 48,
+      "SEAT-JIS-SUV-FR": 96
+     },
+     "status": "replanejada",
+     "dateObserved": "2026-10-03T14:32:44.082Z"
+    }
+   },
+   "kind": "sim",
+   "seq": 200,
+   "ts": 1791037964.089979,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1754
+  },
+  {
+   "rid": "connector-montadora-d8f2ddc4",
+   "phase": "req",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/egress/2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0",
+   "headers": {
+    "Content-Type": "application/json",
+    "Fiware-Servicepath": "/montadora",
+    "Ngsiv2-Attrsformat": "normalized",
+    "Fiware-Correlator": "e23a6d3d-54ca-4ade-bfc8-f114b698db6b"
+   },
+   "body": {
+    "subscriptionId": "805d9e2b6d1b4ca382ad0c69",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "type": "ProductionOrder",
+      "vehicleModel": {
+       "type": "Text",
+       "value": "SUV-E Compacto",
+       "metadata": {}
+      },
+      "productionLine": {
+       "type": "Text",
+       "value": "Linha de montagem 2",
+       "metadata": {}
+      },
+      "plannedUnits": {
+       "type": "Integer",
+       "value": 48,
+       "metadata": {}
+      },
+      "requiredParts": {
+       "type": "StructuredValue",
+       "value": {
+        "BAT-72KWH": 48,
+        "SEAT-JIS-SUV-FR": 96
+       },
+       "metadata": {}
+      },
+      "status": {
+       "type": "Text",
+       "value": "replanejada",
+       "metadata": {}
+      },
+      "marginTarget": {
+       "type": "Number",
+       "value": 0.18,
+       "metadata": {}
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:44.082Z",
+       "metadata": {}
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "notificação/forwarding do Orion local",
+   "seq": 201,
+   "ts": 1791037964.097947,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1762
+  },
+  {
+   "rid": "connector-montadora-4aada7d6",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/federation/ingress/2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0",
+   "headers": {
+    "Ngsiv2-AttrsFormat": "normalized",
+    "X-Agreement-Id": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0",
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "805d9e2b6d1b4ca382ad0c69",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "type": "ProductionOrder",
+      "vehicleModel": {
+       "type": "Text",
+       "value": "SUV-E Compacto",
+       "metadata": {}
+      },
+      "productionLine": {
+       "type": "Text",
+       "value": "Linha de montagem 2",
+       "metadata": {}
+      },
+      "plannedUnits": {
+       "type": "Integer",
+       "value": 48,
+       "metadata": {}
+      },
+      "requiredParts": {
+       "type": "StructuredValue",
+       "value": {
+        "BAT-72KWH": 48,
+        "SEAT-JIS-SUV-FR": 96
+       },
+       "metadata": {}
+      },
+      "status": {
+       "type": "Text",
+       "value": "replanejada",
+       "metadata": {}
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:44.082Z",
+       "metadata": {}
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "saída soberana: removidos ['marginTarget']",
+   "seq": 202,
+   "ts": 1791037964.098166,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1762
+  },
+  {
+   "rid": "connector-baterias-fe759a0d",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "orion-baterias",
+   "method": "POST",
+   "path": "/v2/op/notify",
+   "headers": {
+    "Fiware-ServicePath": "/federado/montadora",
+    "Ngsiv2-AttrsFormat": "normalized",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "805d9e2b6d1b4ca382ad0c69",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "type": "ProductionOrder",
+      "vehicleModel": {
+       "type": "Text",
+       "value": "SUV-E Compacto",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.379Z"
+        }
+       }
+      },
+      "productionLine": {
+       "type": "Text",
+       "value": "Linha de montagem 2",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.379Z"
+        }
+       }
+      },
+      "plannedUnits": {
+       "type": "Integer",
+       "value": 48,
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.379Z"
+        }
+       }
+      },
+      "requiredParts": {
+       "type": "StructuredValue",
+       "value": {
+        "BAT-72KWH": 48,
+        "SEAT-JIS-SUV-FR": 96
+       },
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.379Z"
+        }
+       }
+      },
+      "status": {
+       "type": "Text",
+       "value": "replanejada",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.379Z"
+        }
+       }
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:44.082Z",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.379Z"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "Orion local persiste a cópia federada (= /v2/op/update append) com metadados do acordo",
+   "seq": 111,
+   "ts": 1791037964.10355,
+   "connector": "connector-baterias",
+   "stage": "E4",
+   "t": 1767
+  },
+  {
+   "rid": "connector-baterias-fe759a0d",
+   "phase": "res",
+   "from": "orion-baterias",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/v2/op/notify",
+   "status": 200,
+   "headers": {},
+   "body": null,
+   "kind": "fed-push",
+   "seq": 112,
+   "ts": 1791037964.108671,
+   "connector": "connector-baterias",
+   "stage": "E4",
+   "t": 1772
+  },
+  {
+   "rid": "connector-montadora-4aada7d6",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/ingress/2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "persistedIn": "/federado/montadora",
+    "entities": [
+     "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003"
+    ]
+   },
+   "kind": "fed-push",
+   "seq": 203,
+   "ts": 1791037964.1091032,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1773
+  },
+  {
+   "rid": "connector-montadora-d8f2ddc4",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/federation/egress/2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "forwardedTo": "connector-baterias",
+    "removedAttrs": [
+     "marginTarget"
+    ]
+   },
+   "kind": "fed-push",
+   "seq": 204,
+   "ts": 1791037964.109185,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1773
+  },
+  {
+   "rid": "connector-montadora-27ed5554",
+   "phase": "req",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/egress/6ebea52c-2e9e-4346-adbc-6cf71b8e7baa",
+   "headers": {
+    "Content-Type": "application/json",
+    "Fiware-Servicepath": "/montadora",
+    "Ngsiv2-Attrsformat": "normalized",
+    "Fiware-Correlator": "e23a6d3d-54ca-4ade-bfc8-f114b698db6b"
+   },
+   "body": {
+    "subscriptionId": "125b3c5a3272443ca2686d21",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "type": "ProductionOrder",
+      "vehicleModel": {
+       "type": "Text",
+       "value": "SUV-E Compacto",
+       "metadata": {}
+      },
+      "productionLine": {
+       "type": "Text",
+       "value": "Linha de montagem 2",
+       "metadata": {}
+      },
+      "plannedUnits": {
+       "type": "Integer",
+       "value": 48,
+       "metadata": {}
+      },
+      "requiredParts": {
+       "type": "StructuredValue",
+       "value": {
+        "BAT-72KWH": 48,
+        "SEAT-JIS-SUV-FR": 96
+       },
+       "metadata": {}
+      },
+      "status": {
+       "type": "Text",
+       "value": "replanejada",
+       "metadata": {}
+      },
+      "marginTarget": {
+       "type": "Number",
+       "value": 0.18,
+       "metadata": {}
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:44.082Z",
+       "metadata": {}
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "notificação/forwarding do Orion local",
+   "seq": 205,
+   "ts": 1791037964.113798,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1777
+  },
+  {
+   "rid": "connector-montadora-6929be23",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/federation/ingress/6ebea52c-2e9e-4346-adbc-6cf71b8e7baa",
+   "headers": {
+    "Ngsiv2-AttrsFormat": "normalized",
+    "X-Agreement-Id": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa",
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "125b3c5a3272443ca2686d21",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "type": "ProductionOrder",
+      "vehicleModel": {
+       "type": "Text",
+       "value": "SUV-E Compacto",
+       "metadata": {}
+      },
+      "productionLine": {
+       "type": "Text",
+       "value": "Linha de montagem 2",
+       "metadata": {}
+      },
+      "plannedUnits": {
+       "type": "Integer",
+       "value": 48,
+       "metadata": {}
+      },
+      "requiredParts": {
+       "type": "StructuredValue",
+       "value": {
+        "BAT-72KWH": 48,
+        "SEAT-JIS-SUV-FR": 96
+       },
+       "metadata": {}
+      },
+      "status": {
+       "type": "Text",
+       "value": "replanejada",
+       "metadata": {}
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:44.082Z",
+       "metadata": {}
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "saída soberana: removidos ['marginTarget']",
+   "seq": 206,
+   "ts": 1791037964.113939,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1778
+  },
+  {
+   "rid": "connector-assentos-0c2a5286",
+   "phase": "req",
+   "from": "connector-assentos",
+   "to": "orion-assentos",
+   "method": "POST",
+   "path": "/v2/op/notify",
+   "headers": {
+    "Fiware-ServicePath": "/federado/montadora",
+    "Ngsiv2-AttrsFormat": "normalized",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "subscriptionId": "125b3c5a3272443ca2686d21",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "type": "ProductionOrder",
+      "vehicleModel": {
+       "type": "Text",
+       "value": "SUV-E Compacto",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.389Z"
+        }
+       }
+      },
+      "productionLine": {
+       "type": "Text",
+       "value": "Linha de montagem 2",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.389Z"
+        }
+       }
+      },
+      "plannedUnits": {
+       "type": "Integer",
+       "value": 48,
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.389Z"
+        }
+       }
+      },
+      "requiredParts": {
+       "type": "StructuredValue",
+       "value": {
+        "BAT-72KWH": 48,
+        "SEAT-JIS-SUV-FR": 96
+       },
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.389Z"
+        }
+       }
+      },
+      "status": {
+       "type": "Text",
+       "value": "replanejada",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.389Z"
+        }
+       }
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:44.082Z",
+       "metadata": {
+        "dsAgreementId": {
+         "type": "Text",
+         "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+        },
+        "dsProvider": {
+         "type": "Text",
+         "value": "connector-montadora"
+        },
+        "dsPurpose": {
+         "type": "Text",
+         "value": "atendimento-programacao-producao"
+        },
+        "dsAllowRedistribution": {
+         "type": "Boolean",
+         "value": false
+        },
+        "dsExpiresAt": {
+         "type": "DateTime",
+         "value": "2026-10-03T14:47:42.389Z"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "Orion local persiste a cópia federada (= /v2/op/update append) com metadados do acordo",
+   "seq": 95,
+   "ts": 1791037964.117792,
+   "connector": "connector-assentos",
+   "stage": "E4",
+   "t": 1781
+  },
+  {
+   "rid": "connector-assentos-0c2a5286",
+   "phase": "res",
+   "from": "orion-assentos",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/v2/op/notify",
+   "status": 200,
+   "headers": {},
+   "body": null,
+   "kind": "fed-push",
+   "seq": 96,
+   "ts": 1791037964.122163,
+   "connector": "connector-assentos",
+   "stage": "E4",
+   "t": 1786
+  },
+  {
+   "rid": "connector-montadora-6929be23",
+   "phase": "res",
+   "from": "connector-assentos",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/ingress/6ebea52c-2e9e-4346-adbc-6cf71b8e7baa",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "persistedIn": "/federado/montadora",
+    "entities": [
+     "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003"
+    ]
+   },
+   "kind": "fed-push",
+   "seq": 207,
+   "ts": 1791037964.1225119,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1786
+  },
+  {
+   "rid": "connector-montadora-27ed5554",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/federation/egress/6ebea52c-2e9e-4346-adbc-6cf71b8e7baa",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "forwardedTo": "connector-assentos",
+    "removedAttrs": [
+     "marginTarget"
+    ]
+   },
+   "kind": "fed-push",
+   "seq": 208,
+   "ts": 1791037964.122572,
+   "connector": "connector-montadora",
+   "stage": "E4",
+   "t": 1786
+  },
+  {
+   "rid": "connector-baterias-8c3be6bb",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/simulate/update",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E5",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "target": "pull"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 113,
+   "ts": 1791037964.909549,
+   "connector": "connector-baterias",
+   "stage": "E5",
+   "t": 2573
+  },
+  {
+   "rid": "connector-baterias-8c01a1d5",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "orion-baterias",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH/attrs?type=InventoryLevel",
+   "headers": {
+    "Fiware-ServicePath": "/baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "stockOnHand": {
+     "type": "Integer",
+     "value": 170
+    },
+    "coverageDays": {
+     "type": "Number",
+     "value": 2.8
+    },
+    "dateObserved": {
+     "type": "DateTime",
+     "value": "2026-10-03T14:32:44.910Z"
+    }
+   },
+   "kind": "ngsi",
+   "note": "WMS interno atualiza InventoryLevel no Orion local",
+   "seq": 114,
+   "ts": 1791037964.9105332,
+   "connector": "connector-baterias",
+   "stage": "E5",
+   "t": 2574
+  },
+  {
+   "rid": "connector-baterias-8c01a1d5",
+   "phase": "res",
+   "from": "orion-baterias",
+   "to": "connector-baterias",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH/attrs?type=InventoryLevel",
+   "status": 204,
+   "headers": {},
+   "body": null,
+   "kind": "ngsi",
+   "seq": 115,
+   "ts": 1791037964.920287,
+   "connector": "connector-baterias",
+   "stage": "E5",
+   "t": 2584
+  },
+  {
+   "rid": "connector-baterias-8c3be6bb",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/simulate/update",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "updated": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+    "attrs": {
+     "stockOnHand": 170,
+     "coverageDays": 2.8,
+     "dateObserved": "2026-10-03T14:32:44.910Z"
+    }
+   },
+   "kind": "sim",
+   "seq": 116,
+   "ts": 1791037964.920515,
+   "connector": "connector-baterias",
+   "stage": "E5",
+   "t": 2584
+  },
+  {
+   "rid": "connector-montadora-79096e67",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/app/query",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E5",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "providerId": "connector-baterias"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 209,
+   "ts": 1791037964.926632,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2590
+  },
+  {
+   "rid": "connector-montadora-9ba1647c",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "GET",
+   "path": "/v2/entities/urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH?type=InventoryLevel",
+   "headers": {
+    "Fiware-ServicePath": "/federado/baterias"
+   },
+   "body": null,
+   "kind": "ngsi",
+   "note": "app local consulta o próprio Orion; entidade registrada → Orion faz forwarding",
+   "seq": 210,
+   "ts": 1791037964.927097,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2591
+  },
+  {
+   "rid": "connector-montadora-94de1ded",
+   "phase": "req",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/forward/995f6e02-e083-4e37-b237-5f0fde512471/v2/op/query",
+   "headers": {
+    "Fiware-Servicepath": "/federado/baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "entities": [
+     {
+      "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+      "type": "InventoryLevel"
+     }
+    ],
+    "attrs": [
+     "partNumber",
+     "stockOnHand",
+     "safetyStock",
+     "coverageDays"
+    ]
+   },
+   "kind": "fed-pull",
+   "note": "notificação/forwarding do Orion local",
+   "seq": 211,
+   "ts": 1791037964.936435,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2600
+  },
+  {
+   "rid": "connector-montadora-5fd402f7",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/federation/provider/995f6e02-e083-4e37-b237-5f0fde512471/v2/op/query",
+   "headers": {
+    "X-Agreement-Id": "995f6e02-e083-4e37-b237-5f0fde512471",
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "entities": [
+     {
+      "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+      "type": "InventoryLevel"
+     }
+    ],
+    "attrs": [
+     "partNumber",
+     "stockOnHand",
+     "safetyStock",
+     "coverageDays"
+    ]
+   },
+   "kind": "fed-pull",
+   "note": "encaminha a consulta do Orion local ao conector do provedor",
+   "seq": 212,
+   "ts": 1791037964.938645,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2602
+  },
+  {
+   "rid": "connector-baterias-e0532180",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "orion-baterias",
+   "method": "POST",
+   "path": "/v2/op/query",
+   "headers": {
+    "Fiware-ServicePath": "/baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "entities": [
+     {
+      "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+      "type": "InventoryLevel"
+     }
+    ],
+    "attrs": [
+     "partNumber",
+     "stockOnHand",
+     "safetyStock",
+     "coverageDays"
+    ]
+   },
+   "kind": "fed-pull",
+   "note": "consulta restrita à entidade e atributos do acordo",
+   "seq": 117,
+   "ts": 1791037964.942496,
+   "connector": "connector-baterias",
+   "stage": "E5",
+   "t": 2606
+  },
+  {
+   "rid": "connector-baterias-e0532180",
+   "phase": "res",
+   "from": "orion-baterias",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/v2/op/query",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": [
+    {
+     "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+     "type": "InventoryLevel",
+     "partNumber": {
+      "type": "Text",
+      "value": "BAT-72KWH",
+      "metadata": {}
+     },
+     "stockOnHand": {
+      "type": "Integer",
+      "value": 170,
+      "metadata": {}
+     },
+     "safetyStock": {
+      "type": "Integer",
+      "value": 60,
+      "metadata": {}
+     },
+     "coverageDays": {
+      "type": "Number",
+      "value": 2.8,
+      "metadata": {}
+     }
+    }
+   ],
+   "kind": "fed-pull",
+   "seq": 118,
+   "ts": 1791037964.94682,
+   "connector": "connector-baterias",
+   "stage": "E5",
+   "t": 2610
+  },
+  {
+   "rid": "connector-montadora-5fd402f7",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/provider/995f6e02-e083-4e37-b237-5f0fde512471/v2/op/query",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": [
+    {
+     "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+     "type": "InventoryLevel",
+     "partNumber": {
+      "type": "Text",
+      "value": "BAT-72KWH",
+      "metadata": {}
+     },
+     "stockOnHand": {
+      "type": "Integer",
+      "value": 170,
+      "metadata": {}
+     },
+     "safetyStock": {
+      "type": "Integer",
+      "value": 60,
+      "metadata": {}
+     },
+     "coverageDays": {
+      "type": "Number",
+      "value": 2.8,
+      "metadata": {}
+     }
+    }
+   ],
+   "kind": "fed-pull",
+   "seq": 213,
+   "ts": 1791037964.947237,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2611
+  },
+  {
+   "rid": "connector-montadora-94de1ded",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/federation/forward/995f6e02-e083-4e37-b237-5f0fde512471/v2/op/query",
+   "status": 200,
+   "headers": {},
+   "body": [
+    {
+     "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+     "type": "InventoryLevel",
+     "partNumber": {
+      "type": "Text",
+      "value": "BAT-72KWH",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "stockOnHand": {
+      "type": "Integer",
+      "value": 170,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "safetyStock": {
+      "type": "Integer",
+      "value": 60,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "coverageDays": {
+      "type": "Number",
+      "value": 2.8,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     }
+    }
+   ],
+   "kind": "fed-pull",
+   "seq": 214,
+   "ts": 1791037964.9474938,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2611
+  },
+  {
+   "rid": "connector-montadora-9ba1647c",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "GET",
+   "path": "/v2/entities/urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH?type=InventoryLevel",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+    "type": "InventoryLevel",
+    "partNumber": {
+     "type": "Text",
+     "value": "BAT-72KWH",
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-baterias"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.362Z"
+      }
+     }
+    },
+    "stockOnHand": {
+     "type": "Integer",
+     "value": 170,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-baterias"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.362Z"
+      }
+     }
+    },
+    "safetyStock": {
+     "type": "Integer",
+     "value": 60,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-baterias"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.362Z"
+      }
+     }
+    },
+    "coverageDays": {
+     "type": "Number",
+     "value": 2.8,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-baterias"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.362Z"
+      }
+     }
+    }
+   },
+   "kind": "ngsi",
+   "seq": 215,
+   "ts": 1791037964.948349,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2612
+  },
+  {
+   "rid": "connector-montadora-79096e67",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/app/query",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+    "type": "InventoryLevel",
+    "partNumber": {
+     "type": "Text",
+     "value": "BAT-72KWH",
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-baterias"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.362Z"
+      }
+     }
+    },
+    "stockOnHand": {
+     "type": "Integer",
+     "value": 170,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-baterias"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.362Z"
+      }
+     }
+    },
+    "safetyStock": {
+     "type": "Integer",
+     "value": 60,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-baterias"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.362Z"
+      }
+     }
+    },
+    "coverageDays": {
+     "type": "Number",
+     "value": 2.8,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-baterias"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.362Z"
+      }
+     }
+    }
+   },
+   "kind": "sim",
+   "seq": 216,
+   "ts": 1791037964.948483,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2612
+  },
+  {
+   "rid": "connector-assentos-e8d30dad",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/simulate/update",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E5",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "target": "pull"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 97,
+   "ts": 1791037964.952084,
+   "connector": "connector-assentos",
+   "stage": "E5",
+   "t": 2616
+  },
+  {
+   "rid": "connector-assentos-c024afb1",
+   "phase": "req",
+   "from": "connector-assentos",
+   "to": "orion-assentos",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR/attrs?type=InventoryLevel",
+   "headers": {
+    "Fiware-ServicePath": "/assentos",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "stockOnHand": {
+     "type": "Integer",
+     "value": 150
+    },
+    "coverageDays": {
+     "type": "Number",
+     "value": 1.8
+    },
+    "dateObserved": {
+     "type": "DateTime",
+     "value": "2026-10-03T14:32:44.952Z"
+    }
+   },
+   "kind": "ngsi",
+   "note": "WMS interno atualiza InventoryLevel no Orion local",
+   "seq": 98,
+   "ts": 1791037964.952427,
+   "connector": "connector-assentos",
+   "stage": "E5",
+   "t": 2616
+  },
+  {
+   "rid": "connector-assentos-c024afb1",
+   "phase": "res",
+   "from": "orion-assentos",
+   "to": "connector-assentos",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR/attrs?type=InventoryLevel",
+   "status": 204,
+   "headers": {},
+   "body": null,
+   "kind": "ngsi",
+   "seq": 99,
+   "ts": 1791037964.956161,
+   "connector": "connector-assentos",
+   "stage": "E5",
+   "t": 2620
+  },
+  {
+   "rid": "connector-assentos-e8d30dad",
+   "phase": "res",
+   "from": "connector-assentos",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/simulate/update",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "updated": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+    "attrs": {
+     "stockOnHand": 150,
+     "coverageDays": 1.8,
+     "dateObserved": "2026-10-03T14:32:44.952Z"
+    }
+   },
+   "kind": "sim",
+   "seq": 100,
+   "ts": 1791037964.956288,
+   "connector": "connector-assentos",
+   "stage": "E5",
+   "t": 2620
+  },
+  {
+   "rid": "connector-montadora-f7f09ccf",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/app/query",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E5",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "providerId": "connector-assentos"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 217,
+   "ts": 1791037964.959581,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2623
+  },
+  {
+   "rid": "connector-montadora-1cebf5dc",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "GET",
+   "path": "/v2/entities/urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR?type=InventoryLevel",
+   "headers": {
+    "Fiware-ServicePath": "/federado/assentos"
+   },
+   "body": null,
+   "kind": "ngsi",
+   "note": "app local consulta o próprio Orion; entidade registrada → Orion faz forwarding",
+   "seq": 218,
+   "ts": 1791037964.959865,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2624
+  },
+  {
+   "rid": "connector-montadora-6919e26a",
+   "phase": "req",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/forward/ab801917-215d-4214-ac4c-64cefecc4cc5/v2/op/query",
+   "headers": {
+    "Fiware-Servicepath": "/federado/assentos",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "entities": [
+     {
+      "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+      "type": "InventoryLevel"
+     }
+    ],
+    "attrs": [
+     "partNumber",
+     "stockOnHand",
+     "safetyStock",
+     "coverageDays"
+    ]
+   },
+   "kind": "fed-pull",
+   "note": "notificação/forwarding do Orion local",
+   "seq": 219,
+   "ts": 1791037964.965769,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2629
+  },
+  {
+   "rid": "connector-montadora-1c9f84ff",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/federation/provider/ab801917-215d-4214-ac4c-64cefecc4cc5/v2/op/query",
+   "headers": {
+    "X-Agreement-Id": "ab801917-215d-4214-ac4c-64cefecc4cc5",
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "entities": [
+     {
+      "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+      "type": "InventoryLevel"
+     }
+    ],
+    "attrs": [
+     "partNumber",
+     "stockOnHand",
+     "safetyStock",
+     "coverageDays"
+    ]
+   },
+   "kind": "fed-pull",
+   "note": "encaminha a consulta do Orion local ao conector do provedor",
+   "seq": 220,
+   "ts": 1791037964.965853,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2630
+  },
+  {
+   "rid": "connector-assentos-c674e9ff",
+   "phase": "req",
+   "from": "connector-assentos",
+   "to": "orion-assentos",
+   "method": "POST",
+   "path": "/v2/op/query",
+   "headers": {
+    "Fiware-ServicePath": "/assentos",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "entities": [
+     {
+      "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+      "type": "InventoryLevel"
+     }
+    ],
+    "attrs": [
+     "partNumber",
+     "stockOnHand",
+     "safetyStock",
+     "coverageDays"
+    ]
+   },
+   "kind": "fed-pull",
+   "note": "consulta restrita à entidade e atributos do acordo",
+   "seq": 101,
+   "ts": 1791037964.96851,
+   "connector": "connector-assentos",
+   "stage": "E5",
+   "t": 2632
+  },
+  {
+   "rid": "connector-assentos-c674e9ff",
+   "phase": "res",
+   "from": "orion-assentos",
+   "to": "connector-assentos",
+   "method": "POST",
+   "path": "/v2/op/query",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": [
+    {
+     "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+     "type": "InventoryLevel",
+     "partNumber": {
+      "type": "Text",
+      "value": "SEAT-JIS-SUV-FR",
+      "metadata": {}
+     },
+     "stockOnHand": {
+      "type": "Integer",
+      "value": 150,
+      "metadata": {}
+     },
+     "safetyStock": {
+      "type": "Integer",
+      "value": 40,
+      "metadata": {}
+     },
+     "coverageDays": {
+      "type": "Number",
+      "value": 1.8,
+      "metadata": {}
+     }
+    }
+   ],
+   "kind": "fed-pull",
+   "seq": 102,
+   "ts": 1791037964.971443,
+   "connector": "connector-assentos",
+   "stage": "E5",
+   "t": 2635
+  },
+  {
+   "rid": "connector-montadora-1c9f84ff",
+   "phase": "res",
+   "from": "connector-assentos",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/provider/ab801917-215d-4214-ac4c-64cefecc4cc5/v2/op/query",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": [
+    {
+     "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+     "type": "InventoryLevel",
+     "partNumber": {
+      "type": "Text",
+      "value": "SEAT-JIS-SUV-FR",
+      "metadata": {}
+     },
+     "stockOnHand": {
+      "type": "Integer",
+      "value": 150,
+      "metadata": {}
+     },
+     "safetyStock": {
+      "type": "Integer",
+      "value": 40,
+      "metadata": {}
+     },
+     "coverageDays": {
+      "type": "Number",
+      "value": 1.8,
+      "metadata": {}
+     }
+    }
+   ],
+   "kind": "fed-pull",
+   "seq": 221,
+   "ts": 1791037964.971721,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2635
+  },
+  {
+   "rid": "connector-montadora-6919e26a",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/federation/forward/ab801917-215d-4214-ac4c-64cefecc4cc5/v2/op/query",
+   "status": 200,
+   "headers": {},
+   "body": [
+    {
+     "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+     "type": "InventoryLevel",
+     "partNumber": {
+      "type": "Text",
+      "value": "SEAT-JIS-SUV-FR",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-assentos"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.372Z"
+       }
+      }
+     },
+     "stockOnHand": {
+      "type": "Integer",
+      "value": 150,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-assentos"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.372Z"
+       }
+      }
+     },
+     "safetyStock": {
+      "type": "Integer",
+      "value": 40,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-assentos"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.372Z"
+       }
+      }
+     },
+     "coverageDays": {
+      "type": "Number",
+      "value": 1.8,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-assentos"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.372Z"
+       }
+      }
+     }
+    }
+   ],
+   "kind": "fed-pull",
+   "seq": 222,
+   "ts": 1791037964.971887,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2636
+  },
+  {
+   "rid": "connector-montadora-1cebf5dc",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "GET",
+   "path": "/v2/entities/urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR?type=InventoryLevel",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+    "type": "InventoryLevel",
+    "partNumber": {
+     "type": "Text",
+     "value": "SEAT-JIS-SUV-FR",
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-assentos"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.372Z"
+      }
+     }
+    },
+    "stockOnHand": {
+     "type": "Integer",
+     "value": 150,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-assentos"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.372Z"
+      }
+     }
+    },
+    "safetyStock": {
+     "type": "Integer",
+     "value": 40,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-assentos"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.372Z"
+      }
+     }
+    },
+    "coverageDays": {
+     "type": "Number",
+     "value": 1.8,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-assentos"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.372Z"
+      }
+     }
+    }
+   },
+   "kind": "ngsi",
+   "seq": 223,
+   "ts": 1791037964.972518,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2636
+  },
+  {
+   "rid": "connector-montadora-f7f09ccf",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/app/query",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+    "type": "InventoryLevel",
+    "partNumber": {
+     "type": "Text",
+     "value": "SEAT-JIS-SUV-FR",
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-assentos"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.372Z"
+      }
+     }
+    },
+    "stockOnHand": {
+     "type": "Integer",
+     "value": 150,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-assentos"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.372Z"
+      }
+     }
+    },
+    "safetyStock": {
+     "type": "Integer",
+     "value": 40,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-assentos"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.372Z"
+      }
+     }
+    },
+    "coverageDays": {
+     "type": "Number",
+     "value": 1.8,
+     "metadata": {
+      "dsAgreementId": {
+       "type": "Text",
+       "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+      },
+      "dsProvider": {
+       "type": "Text",
+       "value": "connector-assentos"
+      },
+      "dsPurpose": {
+       "type": "Text",
+       "value": "planejamento-producao"
+      },
+      "dsAllowRedistribution": {
+       "type": "Boolean",
+       "value": false
+      },
+      "dsExpiresAt": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:47:42.372Z"
+      }
+     }
+    }
+   },
+   "kind": "sim",
+   "seq": 224,
+   "ts": 1791037964.9726222,
+   "connector": "connector-montadora",
+   "stage": "E5",
+   "t": 2636
+  },
+  {
+   "rid": "connector-montadora-0ffaea2d",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/use",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E6",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "entityId": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+    "action": "visualizar"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 225,
+   "ts": 1791037964.977521,
+   "connector": "connector-montadora",
+   "stage": "E6",
+   "t": 2641
+  },
+  {
+   "rid": "connector-montadora-8ebb3697",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "GET",
+   "path": "/v2/entities?id=urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+   "headers": {
+    "Fiware-ServicePath": "/federado/#"
+   },
+   "body": null,
+   "kind": "ngsi",
+   "note": "lê a cópia federada e os metadados dsAgreementId/dsAllowRedistribution",
+   "seq": 226,
+   "ts": 1791037964.9777122,
+   "connector": "connector-montadora",
+   "stage": "E6",
+   "t": 2641
+  },
+  {
+   "rid": "connector-montadora-8ebb3697",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "GET",
+   "path": "/v2/entities?id=urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": [
+    {
+     "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+     "type": "SupplyLot",
+     "partNumber": {
+      "type": "Text",
+      "value": "BAT-72KWH",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "quantityReady": {
+      "type": "Integer",
+      "value": 40,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "qualityStatus": {
+      "type": "Text",
+      "value": "aprovado",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "estimatedArrival": {
+      "type": "DateTime",
+      "value": "2026-10-04T06:00:00.000Z",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "productionOrderRef": {
+      "type": "Relationship",
+      "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "dateObserved": {
+      "type": "DateTime",
+      "value": "2026-10-03T14:32:42.432Z",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     }
+    }
+   ],
+   "kind": "ngsi",
+   "seq": 227,
+   "ts": 1791037964.980774,
+   "connector": "connector-montadora",
+   "stage": "E6",
+   "t": 2644
+  },
+  {
+   "rid": "connector-montadora-0ffaea2d",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/use",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "status": "uso permitido",
+    "action": "visualizar",
+    "entityId": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+    "agreementId": "995f6e02-e083-4e37-b237-5f0fde512471",
+    "purpose": "planejamento-producao"
+   },
+   "kind": "sim",
+   "seq": 228,
+   "ts": 1791037964.9808698,
+   "connector": "connector-montadora",
+   "stage": "E6",
+   "t": 2645
+  },
+  {
+   "rid": "connector-montadora-d5938634",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/use",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E6",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "entityId": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+    "action": "redistribuir",
+    "targetConnectorId": "connector-assentos"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 229,
+   "ts": 1791037964.983385,
+   "connector": "connector-montadora",
+   "stage": "E6",
+   "t": 2647
+  },
+  {
+   "rid": "connector-montadora-e5d434d0",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "GET",
+   "path": "/v2/entities?id=urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+   "headers": {
+    "Fiware-ServicePath": "/federado/#"
+   },
+   "body": null,
+   "kind": "ngsi",
+   "note": "lê a cópia federada e os metadados dsAgreementId/dsAllowRedistribution",
+   "seq": 230,
+   "ts": 1791037964.98354,
+   "connector": "connector-montadora",
+   "stage": "E6",
+   "t": 2647
+  },
+  {
+   "rid": "connector-montadora-e5d434d0",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "GET",
+   "path": "/v2/entities?id=urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": [
+    {
+     "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+     "type": "SupplyLot",
+     "partNumber": {
+      "type": "Text",
+      "value": "BAT-72KWH",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "quantityReady": {
+      "type": "Integer",
+      "value": 40,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "qualityStatus": {
+      "type": "Text",
+      "value": "aprovado",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "estimatedArrival": {
+      "type": "DateTime",
+      "value": "2026-10-04T06:00:00.000Z",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "productionOrderRef": {
+      "type": "Relationship",
+      "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "dateObserved": {
+      "type": "DateTime",
+      "value": "2026-10-03T14:32:42.432Z",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     }
+    }
+   ],
+   "kind": "ngsi",
+   "seq": 231,
+   "ts": 1791037964.986371,
+   "connector": "connector-montadora",
+   "stage": "E6",
+   "t": 2650
+  },
+  {
+   "rid": "connector-montadora-d5938634",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/use",
+   "status": 403,
+   "headers": {},
+   "body": {
+    "detail": "uso bloqueado: o acordo 995f6e02 com connector-baterias proíbe redistribuição (destino pretendido: connector-assentos)"
+   },
+   "kind": "sim",
+   "seq": 232,
+   "ts": 1791037964.987468,
+   "connector": "connector-montadora",
+   "stage": "E6",
+   "t": 2651
+  },
+  {
+   "rid": "connector-baterias-78a8833c",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/federation/revoke",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E7",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "consumerId": "connector-montadora"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 119,
+   "ts": 1791037964.9899662,
+   "connector": "connector-baterias",
+   "stage": "E7",
+   "t": 2654
+  },
+  {
+   "rid": "connector-baterias-78a8833c",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/federation/revoke",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "revoked": [
+     "995f6e02-e083-4e37-b237-5f0fde512471"
+    ]
+   },
+   "kind": "sim",
+   "seq": 120,
+   "ts": 1791037964.9902668,
+   "connector": "connector-baterias",
+   "stage": "E7",
+   "t": 2654
+  },
+  {
+   "rid": "connector-baterias-b3fa1f85",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/simulate/update",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E7",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "target": "push"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 121,
+   "ts": 1791037964.992666,
+   "connector": "connector-baterias",
+   "stage": "E7",
+   "t": 2656
+  },
+  {
+   "rid": "connector-baterias-d554ab62",
+   "phase": "req",
+   "from": "connector-baterias",
+   "to": "orion-baterias",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:SupplyLot:baterias:L-2026-0412/attrs?type=SupplyLot",
+   "headers": {
+    "Fiware-ServicePath": "/baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "quantityReady": {
+     "type": "Integer",
+     "value": 40
+    },
+    "qualityStatus": {
+     "type": "Text",
+     "value": "retido-inspecao"
+    },
+    "dateObserved": {
+     "type": "DateTime",
+     "value": "2026-10-03T14:32:44.992Z"
+    }
+   },
+   "kind": "ngsi",
+   "note": "MES/ERP interno atualiza SupplyLot no Orion local",
+   "seq": 122,
+   "ts": 1791037964.992836,
+   "connector": "connector-baterias",
+   "stage": "E7",
+   "t": 2656
+  },
+  {
+   "rid": "connector-baterias-d554ab62",
+   "phase": "res",
+   "from": "orion-baterias",
+   "to": "connector-baterias",
+   "method": "PATCH",
+   "path": "/v2/entities/urn:ngsi-ld:SupplyLot:baterias:L-2026-0412/attrs?type=SupplyLot",
+   "status": 204,
+   "headers": {},
+   "body": null,
+   "kind": "ngsi",
+   "seq": 123,
+   "ts": 1791037964.995641,
+   "connector": "connector-baterias",
+   "stage": "E7",
+   "t": 2659
+  },
+  {
+   "rid": "connector-baterias-b3fa1f85",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/simulate/update",
+   "status": 200,
+   "headers": {},
+   "body": {
+    "updated": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+    "attrs": {
+     "quantityReady": 40,
+     "qualityStatus": "retido-inspecao",
+     "dateObserved": "2026-10-03T14:32:44.992Z"
+    }
+   },
+   "kind": "sim",
+   "seq": 124,
+   "ts": 1791037964.995729,
+   "connector": "connector-baterias",
+   "stage": "E7",
+   "t": 2659
+  },
+  {
+   "rid": "connector-baterias-f85a8212",
+   "phase": "req",
+   "from": "orion-baterias",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/federation/egress/995f6e02-e083-4e37-b237-5f0fde512471",
+   "headers": {
+    "Content-Type": "application/json",
+    "Fiware-Servicepath": "/baterias",
+    "Ngsiv2-Attrsformat": "normalized",
+    "Fiware-Correlator": "a0fb3d00-2f7d-4d7d-a08f-24bdcce9382c"
+   },
+   "body": {
+    "subscriptionId": "34d8af15307a42819abb7ab5",
+    "data": [
+     {
+      "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+      "type": "SupplyLot",
+      "partNumber": {
+       "type": "Text",
+       "value": "BAT-72KWH",
+       "metadata": {}
+      },
+      "quantityReady": {
+       "type": "Integer",
+       "value": 40,
+       "metadata": {}
+      },
+      "qualityStatus": {
+       "type": "Text",
+       "value": "retido-inspecao",
+       "metadata": {}
+      },
+      "estimatedArrival": {
+       "type": "DateTime",
+       "value": "2026-10-04T06:00:00.000Z",
+       "metadata": {}
+      },
+      "productionOrderRef": {
+       "type": "Relationship",
+       "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+       "metadata": {}
+      },
+      "unitCost": {
+       "type": "Number",
+       "value": 4850.0,
+       "metadata": {}
+      },
+      "cellSupplier": {
+       "type": "Text",
+       "value": "fornecedor-celulas-tier2",
+       "metadata": {}
+      },
+      "dateObserved": {
+       "type": "DateTime",
+       "value": "2026-10-03T14:32:44.992Z",
+       "metadata": {}
+      }
+     }
+    ]
+   },
+   "kind": "fed-push",
+   "note": "notificação/forwarding do Orion local",
+   "seq": 125,
+   "ts": 1791037964.999149,
+   "connector": "connector-baterias",
+   "stage": "E7",
+   "t": 2663
+  },
+  {
+   "rid": "connector-baterias-f85a8212",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "orion-baterias",
+   "method": "POST",
+   "path": "/federation/egress/995f6e02-e083-4e37-b237-5f0fde512471",
+   "status": 403,
+   "headers": {},
+   "body": {
+    "detail": "saída bloqueada: acordo revogado pelo provedor"
+   },
+   "kind": "fed-push",
+   "seq": 126,
+   "ts": 1791037964.9992409,
+   "connector": "connector-baterias",
+   "stage": "E7",
+   "t": 2663
+  },
+  {
+   "rid": "connector-montadora-d946e37f",
+   "phase": "req",
+   "from": "simulador",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/app/query",
+   "headers": {
+    "Authorization": "Bearer dataspace-…",
+    "X-Stage": "E7",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "providerId": "connector-baterias"
+   },
+   "kind": "sim",
+   "note": "",
+   "seq": 233,
+   "ts": 1791037965.816475,
+   "connector": "connector-montadora",
+   "stage": "E7",
+   "t": 3480
+  },
+  {
+   "rid": "connector-montadora-ecf6b2ce",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "GET",
+   "path": "/v2/entities/urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH?type=InventoryLevel",
+   "headers": {
+    "Fiware-ServicePath": "/federado/baterias"
+   },
+   "body": null,
+   "kind": "ngsi",
+   "note": "app local consulta o próprio Orion; entidade registrada → Orion faz forwarding",
+   "seq": 234,
+   "ts": 1791037965.817342,
+   "connector": "connector-montadora",
+   "stage": "E7",
+   "t": 3481
+  },
+  {
+   "rid": "connector-montadora-b2933c39",
+   "phase": "req",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/forward/995f6e02-e083-4e37-b237-5f0fde512471/v2/op/query",
+   "headers": {
+    "Fiware-Servicepath": "/federado/baterias",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "entities": [
+     {
+      "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+      "type": "InventoryLevel"
+     }
+    ],
+    "attrs": [
+     "partNumber",
+     "stockOnHand",
+     "safetyStock",
+     "coverageDays"
+    ]
+   },
+   "kind": "fed-pull",
+   "note": "notificação/forwarding do Orion local",
+   "seq": 235,
+   "ts": 1791037965.82872,
+   "connector": "connector-montadora",
+   "stage": "E7",
+   "t": 3492
+  },
+  {
+   "rid": "connector-montadora-57c0db7e",
+   "phase": "req",
+   "from": "connector-montadora",
+   "to": "connector-baterias",
+   "method": "POST",
+   "path": "/federation/provider/995f6e02-e083-4e37-b237-5f0fde512471/v2/op/query",
+   "headers": {
+    "X-Agreement-Id": "995f6e02-e083-4e37-b237-5f0fde512471",
+    "Authorization": "Bearer dataspace-…",
+    "X-Connector-Id": "connector-montadora",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "entities": [
+     {
+      "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+      "type": "InventoryLevel"
+     }
+    ],
+    "attrs": [
+     "partNumber",
+     "stockOnHand",
+     "safetyStock",
+     "coverageDays"
+    ]
+   },
+   "kind": "fed-pull",
+   "note": "encaminha a consulta do Orion local ao conector do provedor",
+   "seq": 236,
+   "ts": 1791037965.828964,
+   "connector": "connector-montadora",
+   "stage": "E7",
+   "t": 3493
+  },
+  {
+   "rid": "connector-montadora-57c0db7e",
+   "phase": "res",
+   "from": "connector-baterias",
+   "to": "connector-montadora",
+   "method": "POST",
+   "path": "/federation/provider/995f6e02-e083-4e37-b237-5f0fde512471/v2/op/query",
+   "status": 403,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "detail": "consulta recusada: acordo revogado pelo provedor"
+   },
+   "kind": "fed-pull",
+   "seq": 237,
+   "ts": 1791037965.834869,
+   "connector": "connector-montadora",
+   "stage": "E7",
+   "t": 3499
+  },
+  {
+   "rid": "connector-montadora-b2933c39",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "orion-montadora",
+   "method": "POST",
+   "path": "/federation/forward/995f6e02-e083-4e37-b237-5f0fde512471/v2/op/query",
+   "status": 403,
+   "headers": {},
+   "body": {
+    "detail": "consulta recusada: acordo revogado pelo provedor"
+   },
+   "kind": "fed-pull",
+   "seq": 238,
+   "ts": 1791037965.8349519,
+   "connector": "connector-montadora",
+   "stage": "E7",
+   "t": 3499
+  },
+  {
+   "rid": "connector-montadora-ecf6b2ce",
+   "phase": "res",
+   "from": "orion-montadora",
+   "to": "connector-montadora",
+   "method": "GET",
+   "path": "/v2/entities/urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH?type=InventoryLevel",
+   "status": 404,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": {
+    "error": "NotFound",
+    "description": "The requested entity has not been found. Check type and id"
+   },
+   "kind": "ngsi",
+   "seq": 239,
+   "ts": 1791037965.835862,
+   "connector": "connector-montadora",
+   "stage": "E7",
+   "t": 3500
+  },
+  {
+   "rid": "connector-montadora-d946e37f",
+   "phase": "res",
+   "from": "connector-montadora",
+   "to": "simulador",
+   "method": "POST",
+   "path": "/app/query",
+   "status": 404,
+   "headers": {},
+   "body": {
+    "error": "NotFound",
+    "description": "The requested entity has not been found. Check type and id"
+   },
+   "kind": "sim",
+   "seq": 240,
+   "ts": 1791037965.836001,
+   "connector": "connector-montadora",
+   "stage": "E7",
+   "t": 3500
+  }
+ ],
+ "finalState": {
+  "montadora": {
+   "local": [
+    {
+     "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+     "type": "ProductionOrder",
+     "vehicleModel": {
+      "type": "Text",
+      "value": "SUV-E Compacto",
+      "metadata": {}
+     },
+     "productionLine": {
+      "type": "Text",
+      "value": "Linha de montagem 2",
+      "metadata": {}
+     },
+     "plannedUnits": {
+      "type": "Integer",
+      "value": 48,
+      "metadata": {}
+     },
+     "requiredParts": {
+      "type": "StructuredValue",
+      "value": {
+       "BAT-72KWH": 48,
+       "SEAT-JIS-SUV-FR": 96
+      },
+      "metadata": {}
+     },
+     "status": {
+      "type": "Text",
+      "value": "replanejada",
+      "metadata": {}
+     },
+     "marginTarget": {
+      "type": "Number",
+      "value": 0.18,
+      "metadata": {}
+     },
+     "dateObserved": {
+      "type": "DateTime",
+      "value": "2026-10-03T14:32:44.082Z",
+      "metadata": {}
+     }
+    }
+   ],
+   "federated": [
+    {
+     "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+     "type": "SupplyLot",
+     "partNumber": {
+      "type": "Text",
+      "value": "BAT-72KWH",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "quantityReady": {
+      "type": "Integer",
+      "value": 40,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "qualityStatus": {
+      "type": "Text",
+      "value": "aprovado",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "estimatedArrival": {
+      "type": "DateTime",
+      "value": "2026-10-04T06:00:00.000Z",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "productionOrderRef": {
+      "type": "Relationship",
+      "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     },
+     "dateObserved": {
+      "type": "DateTime",
+      "value": "2026-10-03T14:32:42.432Z",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "995f6e02-e083-4e37-b237-5f0fde512471"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-baterias"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.362Z"
+       }
+      }
+     }
+    },
+    {
+     "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+     "type": "SupplyLot",
+     "partNumber": {
+      "type": "Text",
+      "value": "SEAT-JIS-SUV-FR",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-assentos"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.372Z"
+       }
+      }
+     },
+     "quantityReady": {
+      "type": "Integer",
+      "value": 80,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-assentos"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.372Z"
+       }
+      }
+     },
+     "sequenceNumber": {
+      "type": "Integer",
+      "value": 1241,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-assentos"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.372Z"
+       }
+      }
+     },
+     "qualityStatus": {
+      "type": "Text",
+      "value": "aprovado",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-assentos"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.372Z"
+       }
+      }
+     },
+     "estimatedArrival": {
+      "type": "DateTime",
+      "value": "2026-10-04T05:30:00.000Z",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-assentos"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.372Z"
+       }
+      }
+     },
+     "productionOrderRef": {
+      "type": "Relationship",
+      "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-assentos"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.372Z"
+       }
+      }
+     },
+     "dateObserved": {
+      "type": "DateTime",
+      "value": "2026-10-03T14:32:43.255Z",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "ab801917-215d-4214-ac4c-64cefecc4cc5"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-assentos"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "planejamento-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.372Z"
+       }
+      }
+     }
+    }
+   ],
+   "subscriptions": [
+    {
+     "id": "805d9e2b6d1b4ca382ad0c69",
+     "description": "federacao push 2ac811f9 -> connector-baterias",
+     "subject": {
+      "entities": [
+       {
+        "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+        "type": "ProductionOrder"
+       }
+      ]
+     },
+     "notification": {
+      "http": {
+       "url": "http://connector-montadora:8080/federation/egress/2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+      },
+      "attrsFormat": "normalized",
+      "timesSent": 1,
+      "failsCounter": 0,
+      "lastNotification": "success"
+     },
+     "expires": "2026-10-03T14:47:42.379Z",
+     "status": "active"
+    },
+    {
+     "id": "125b3c5a3272443ca2686d21",
+     "description": "federacao push 6ebea52c -> connector-assentos",
+     "subject": {
+      "entities": [
+       {
+        "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+        "type": "ProductionOrder"
+       }
+      ]
+     },
+     "notification": {
+      "http": {
+       "url": "http://connector-montadora:8080/federation/egress/6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+      },
+      "attrsFormat": "normalized",
+      "timesSent": 1,
+      "failsCounter": 0,
+      "lastNotification": "success"
+     },
+     "expires": "2026-10-03T14:47:42.389Z",
+     "status": "active"
+    }
+   ],
+   "registrations": [
+    {
+     "id": "bd2c5872d6a24af882e6d67a",
+     "description": "federacao pull 995f6e02 <- connector-baterias",
+     "dataProvided": {
+      "entities": [
+       {
+        "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+        "type": "InventoryLevel"
+       }
+      ],
+      "attrs": [
+       "partNumber",
+       "stockOnHand",
+       "safetyStock",
+       "coverageDays"
+      ]
+     },
+     "provider": {
+      "http": {
+       "url": "http://connector-montadora:8080/federation/forward/995f6e02-e083-4e37-b237-5f0fde512471/v2"
+      },
+      "supportedForwardingMode": "query"
+     },
+     "status": "active"
+    },
+    {
+     "id": "185ecff693e14e9588731e90",
+     "description": "federacao pull ab801917 <- connector-assentos",
+     "dataProvided": {
+      "entities": [
+       {
+        "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+        "type": "InventoryLevel"
+       }
+      ],
+      "attrs": [
+       "partNumber",
+       "stockOnHand",
+       "safetyStock",
+       "coverageDays"
+      ]
+     },
+     "provider": {
+      "http": {
+       "url": "http://connector-montadora:8080/federation/forward/ab801917-215d-4214-ac4c-64cefecc4cc5/v2"
+      },
+      "supportedForwardingMode": "query"
+     },
+     "status": "active"
+    }
+   ]
+  },
+  "baterias": {
+   "local": [
+    {
+     "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+     "type": "SupplyLot",
+     "partNumber": {
+      "type": "Text",
+      "value": "BAT-72KWH",
+      "metadata": {}
+     },
+     "quantityReady": {
+      "type": "Integer",
+      "value": 40,
+      "metadata": {}
+     },
+     "qualityStatus": {
+      "type": "Text",
+      "value": "retido-inspecao",
+      "metadata": {}
+     },
+     "estimatedArrival": {
+      "type": "DateTime",
+      "value": "2026-10-04T06:00:00.000Z",
+      "metadata": {}
+     },
+     "productionOrderRef": {
+      "type": "Relationship",
+      "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "metadata": {}
+     },
+     "unitCost": {
+      "type": "Number",
+      "value": 4850.0,
+      "metadata": {}
+     },
+     "cellSupplier": {
+      "type": "Text",
+      "value": "fornecedor-celulas-tier2",
+      "metadata": {}
+     },
+     "dateObserved": {
+      "type": "DateTime",
+      "value": "2026-10-03T14:32:44.992Z",
+      "metadata": {}
+     }
+    },
+    {
+     "id": "urn:ngsi-ld:InventoryLevel:baterias:BAT-72KWH",
+     "type": "InventoryLevel",
+     "partNumber": {
+      "type": "Text",
+      "value": "BAT-72KWH",
+      "metadata": {}
+     },
+     "stockOnHand": {
+      "type": "Integer",
+      "value": 170,
+      "metadata": {}
+     },
+     "safetyStock": {
+      "type": "Integer",
+      "value": 60,
+      "metadata": {}
+     },
+     "coverageDays": {
+      "type": "Number",
+      "value": 2.8,
+      "metadata": {}
+     },
+     "warehouseCost": {
+      "type": "Number",
+      "value": 12.4,
+      "metadata": {}
+     },
+     "dateObserved": {
+      "type": "DateTime",
+      "value": "2026-10-03T14:32:44.910Z",
+      "metadata": {}
+     }
+    }
+   ],
+   "federated": [
+    {
+     "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+     "type": "ProductionOrder",
+     "vehicleModel": {
+      "type": "Text",
+      "value": "SUV-E Compacto",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.379Z"
+       }
+      }
+     },
+     "productionLine": {
+      "type": "Text",
+      "value": "Linha de montagem 2",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.379Z"
+       }
+      }
+     },
+     "plannedUnits": {
+      "type": "Integer",
+      "value": 48,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.379Z"
+       }
+      }
+     },
+     "requiredParts": {
+      "type": "StructuredValue",
+      "value": {
+       "BAT-72KWH": 48,
+       "SEAT-JIS-SUV-FR": 96
+      },
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.379Z"
+       }
+      }
+     },
+     "status": {
+      "type": "Text",
+      "value": "replanejada",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.379Z"
+       }
+      }
+     },
+     "dateObserved": {
+      "type": "DateTime",
+      "value": "2026-10-03T14:32:44.082Z",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "2ac811f9-72b1-4e4a-9d5c-4e0cb1f1b6b0"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.379Z"
+       }
+      }
+     }
+    }
+   ],
+   "subscriptions": [
+    {
+     "id": "34d8af15307a42819abb7ab5",
+     "description": "federacao push 995f6e02 -> connector-montadora",
+     "subject": {
+      "entities": [
+       {
+        "id": "urn:ngsi-ld:SupplyLot:baterias:L-2026-0412",
+        "type": "SupplyLot"
+       }
+      ]
+     },
+     "notification": {
+      "http": {
+       "url": "http://connector-baterias:8080/federation/egress/995f6e02-e083-4e37-b237-5f0fde512471"
+      },
+      "attrsFormat": "normalized",
+      "timesSent": 2,
+      "failsCounter": 1,
+      "lastNotification": "failure"
+     },
+     "expires": "2026-10-03T14:47:42.362Z",
+     "status": "active"
+    }
+   ],
+   "registrations": []
+  },
+  "assentos": {
+   "local": [
+    {
+     "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+     "type": "SupplyLot",
+     "partNumber": {
+      "type": "Text",
+      "value": "SEAT-JIS-SUV-FR",
+      "metadata": {}
+     },
+     "quantityReady": {
+      "type": "Integer",
+      "value": 80,
+      "metadata": {}
+     },
+     "sequenceNumber": {
+      "type": "Integer",
+      "value": 1241,
+      "metadata": {}
+     },
+     "qualityStatus": {
+      "type": "Text",
+      "value": "aprovado",
+      "metadata": {}
+     },
+     "estimatedArrival": {
+      "type": "DateTime",
+      "value": "2026-10-04T05:30:00.000Z",
+      "metadata": {}
+     },
+     "productionOrderRef": {
+      "type": "Relationship",
+      "value": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+      "metadata": {}
+     },
+     "unitCost": {
+      "type": "Number",
+      "value": 1320.0,
+      "metadata": {}
+     },
+     "dateObserved": {
+      "type": "DateTime",
+      "value": "2026-10-03T14:32:43.255Z",
+      "metadata": {}
+     }
+    },
+    {
+     "id": "urn:ngsi-ld:InventoryLevel:assentos:SEAT-JIS-SUV-FR",
+     "type": "InventoryLevel",
+     "partNumber": {
+      "type": "Text",
+      "value": "SEAT-JIS-SUV-FR",
+      "metadata": {}
+     },
+     "stockOnHand": {
+      "type": "Integer",
+      "value": 150,
+      "metadata": {}
+     },
+     "safetyStock": {
+      "type": "Integer",
+      "value": 40,
+      "metadata": {}
+     },
+     "coverageDays": {
+      "type": "Number",
+      "value": 1.8,
+      "metadata": {}
+     },
+     "warehouseCost": {
+      "type": "Number",
+      "value": 6.9,
+      "metadata": {}
+     },
+     "dateObserved": {
+      "type": "DateTime",
+      "value": "2026-10-03T14:32:44.952Z",
+      "metadata": {}
+     }
+    }
+   ],
+   "federated": [
+    {
+     "id": "urn:ngsi-ld:ProductionOrder:montadora:OP-2026-1003",
+     "type": "ProductionOrder",
+     "vehicleModel": {
+      "type": "Text",
+      "value": "SUV-E Compacto",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.389Z"
+       }
+      }
+     },
+     "productionLine": {
+      "type": "Text",
+      "value": "Linha de montagem 2",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.389Z"
+       }
+      }
+     },
+     "plannedUnits": {
+      "type": "Integer",
+      "value": 48,
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.389Z"
+       }
+      }
+     },
+     "requiredParts": {
+      "type": "StructuredValue",
+      "value": {
+       "BAT-72KWH": 48,
+       "SEAT-JIS-SUV-FR": 96
+      },
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.389Z"
+       }
+      }
+     },
+     "status": {
+      "type": "Text",
+      "value": "replanejada",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.389Z"
+       }
+      }
+     },
+     "dateObserved": {
+      "type": "DateTime",
+      "value": "2026-10-03T14:32:44.082Z",
+      "metadata": {
+       "dsAgreementId": {
+        "type": "Text",
+        "value": "6ebea52c-2e9e-4346-adbc-6cf71b8e7baa"
+       },
+       "dsProvider": {
+        "type": "Text",
+        "value": "connector-montadora"
+       },
+       "dsPurpose": {
+        "type": "Text",
+        "value": "atendimento-programacao-producao"
+       },
+       "dsAllowRedistribution": {
+        "type": "Boolean",
+        "value": false
+       },
+       "dsExpiresAt": {
+        "type": "DateTime",
+        "value": "2026-10-03T14:47:42.389Z"
+       }
+      }
+     }
+    }
+   ],
+   "subscriptions": [
+    {
+     "id": "833987d9db3f4be5a1662173",
+     "description": "federacao push ab801917 -> connector-montadora",
+     "subject": {
+      "entities": [
+       {
+        "id": "urn:ngsi-ld:SupplyLot:assentos:L-2026-0977",
+        "type": "SupplyLot"
+       }
+      ]
+     },
+     "notification": {
+      "http": {
+       "url": "http://connector-assentos:8080/federation/egress/ab801917-215d-4214-ac4c-64cefecc4cc5"
+      },
+      "attrsFormat": "normalized",
+      "timesSent": 1,
+      "failsCounter": 0,
+      "lastNotification": "success"
+     },
+     "expires": "2026-10-03T14:47:42.372Z",
+     "status": "active"
+    }
+   ],
+   "registrations": []
+  }
+ }
+}

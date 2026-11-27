@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data space federado — cadeia automotiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1110; --surface:#141b19; --surface-2:#1b2422; --border:#2a3530;
+  --text:#e7ece9; --text-dim:#9aa39d;
+  --teal:#1D9E75; --teal-dim:#0F6E56; --teal-bg:#10241d;
+  --coral:#D85A30; --coral-dim:#993C1D; --coral-bg:#241510;
+  --red:#E24B4A; --red-bg:#2a1414;
+  --amber:#EF9F27; --amber-bg:#2a2010;
+  --blue:#4C9BE8; --blue-bg:#0f1d2c;
+  --violet:#A77BE0; --violet-bg:#1d1528;
+  --gray:#8a948e;
+  --band-bat:#13221b; --band-mont:#121b26; --band-ass:#1b1624;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+  --display:'Space Grotesk', system-ui, sans-serif;
+  --sans:'Inter', system-ui, sans-serif;
+  --radius:10px;
+}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.5;}
+header{padding:24px 32px 16px; border-bottom:1px solid var(--border);}
+header h1{font-family:var(--display); font-weight:600; font-size:23px; margin:0 0 4px;}
+header p{margin:0; color:var(--text-dim); font-size:14px; max-width:980px;}
+.status-row{display:flex; gap:18px; margin-top:14px; flex-wrap:wrap; align-items:center;}
+.status-chip{display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-dim); font-family:var(--mono);}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--text-dim);}
+.dot.ok{background:var(--teal);} .dot.fail{background:var(--red);}
+.mode{margin-left:auto; display:flex; border:1px solid var(--border); border-radius:8px; overflow:hidden;}
+.mode button{border:none; border-radius:0; background:transparent; color:var(--text-dim); padding:7px 12px;}
+.mode button.on{background:var(--teal-bg); color:var(--teal);}
+main{padding:20px 32px 60px; max-width:1500px; margin:0 auto;}
+details.config{margin-bottom:18px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface);}
+details.config summary{cursor:pointer; padding:10px 16px; font-size:13px; color:var(--text-dim); font-family:var(--mono);}
+.config-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:0 16px 16px;}
+.config-grid label{display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--text-dim);}
+.config-grid input{background:var(--surface-2); border:1px solid var(--border); color:var(--text); border-radius:6px; padding:7px 9px; font-family:var(--mono); font-size:12px;}
+.section-label{font-family:var(--display); font-weight:600; font-size:14px; color:var(--text-dim); margin:26px 0 12px; text-transform:uppercase; letter-spacing:.04em; display:flex; align-items:center; gap:12px;}
+.section-label .spacer{flex:1;}
+
+.stages{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px;}
+.stage{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px; display:flex; flex-direction:column;}
+.stage.fed{border-color:#24405e; background:linear-gradient(180deg, var(--blue-bg), var(--surface));}
+.stage.pol{border-color:var(--coral-dim);}
+.stage .id{font-family:var(--mono); font-size:11px; color:var(--teal); letter-spacing:.05em;}
+.stage.fed .id{color:var(--blue);} .stage.pol .id{color:var(--coral);}
+.stage h3{margin:2px 0 4px; font-size:14px;}
+.stage p{margin:0 0 10px; font-size:12.5px; color:var(--text-dim); flex:1;}
+.btn-col{display:flex; flex-direction:column; gap:6px;}
+button{background:var(--teal-bg); color:var(--teal); border:1px solid var(--teal-dim); border-radius:7px; padding:7px 11px; font-family:var(--sans); font-size:12.5px; font-weight:500; cursor:pointer; text-align:left;}
+button:hover{opacity:.85;} button:disabled{opacity:.35; cursor:default;}
+button.fed{background:var(--blue-bg); color:var(--blue); border-color:#2b5a87;}
+button.pull{background:var(--violet-bg); color:var(--violet); border-color:#5b3f86;}
+button.danger{background:var(--coral-bg); color:var(--coral); border-color:var(--coral-dim);}
+button.ghost{background:transparent; color:var(--text-dim); border-color:var(--border);}
+.result{margin-top:8px; font-family:var(--mono); font-size:11.5px; color:var(--text-dim); min-height:16px; word-break:break-word;}
+.result.ok{color:var(--teal);} .result.blocked{color:var(--red);}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-bottom:10px; font-size:12.5px; color:var(--text-dim);}
+.toolbar label{display:flex; align-items:center; gap:6px; cursor:pointer;}
+.sw{display:inline-block; width:22px; height:0; border-top:2px solid; vertical-align:middle;}
+.sw.dash{border-top-style:dashed;}
+.counters{display:flex; gap:10px; flex-wrap:wrap; margin-left:auto; font-family:var(--mono); font-size:11.5px;}
+.counter{padding:2px 8px; border-radius:5px; background:var(--surface-2); border:1px solid var(--border);}
+
+.diagram-wrap{border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); overflow:auto; max-height:78vh; position:relative;}
+.diagram-wrap svg{display:block;}
+.lane-head{position:sticky; top:0; z-index:2; border-bottom:1px solid var(--border);}
+.lane-head svg{display:block;}
+.empty{padding:28px; color:var(--text-dim); font-size:13px;}
+svg text{font-family:var(--mono);}
+.row-hit{cursor:pointer;}
+.row-hit:hover rect.hl{fill:rgba(255,255,255,.04);}
+
+.inspector{position:fixed; top:0; right:0; width:min(460px, 100vw); height:100vh; background:var(--surface); border-left:1px solid var(--border); transform:translateX(100%); transition:transform .2s; z-index:10; display:flex; flex-direction:column;}
+.inspector.open{transform:none;}
+.inspector .ih{padding:16px 18px; border-bottom:1px solid var(--border); display:flex; gap:10px; align-items:flex-start;}
+.inspector .ih h4{margin:0; font-size:14px; font-family:var(--mono); word-break:break-all; flex:1;}
+.inspector .ib{padding:14px 18px; overflow:auto; font-size:12.5px;}
+.inspector .kv{display:grid; grid-template-columns:110px 1fr; gap:4px 10px; font-family:var(--mono); font-size:11.5px; margin-bottom:14px;}
+.inspector .kv div:nth-child(odd){color:var(--text-dim);}
+.inspector pre{background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:10px; font-family:var(--mono); font-size:11px; white-space:pre-wrap; word-break:break-word; margin:4px 0 14px;}
+.inspector .note{padding:8px 10px; border-radius:6px; background:var(--blue-bg); color:var(--blue); margin-bottom:12px; font-size:12px;}
+.pill{display:inline-block; padding:1px 7px; border-radius:4px; font-size:11px; font-family:var(--mono);}
+
+.brokers{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;}
+.broker{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; font-size:12px; min-width:0;}
+.broker.bat{border-top:3px solid var(--teal);} .broker.mont{border-top:3px solid var(--blue);} .broker.ass{border-top:3px solid var(--violet);}
+.broker h3{margin:0 0 2px; font-size:14px;}
+.broker .sub{color:var(--text-dim); font-family:var(--mono); font-size:11px; margin-bottom:10px;}
+.broker h5{margin:12px 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-dim);}
+.ent{border:1px solid var(--border); border-radius:7px; padding:8px 10px; margin-bottom:8px; background:var(--surface-2);}
+.ent.fedcopy{border-color:#2b5a87;}
+.ent .eid{font-family:var(--mono); font-size:11px; word-break:break-all;}
+.ent .attrs{font-family:var(--mono); font-size:11px; color:var(--text-dim); margin-top:4px;}
+.ent .attrs b{color:var(--text); font-weight:500;}
+.ent .prov{font-size:11px; color:var(--blue); margin-top:4px; font-family:var(--mono);}
+.muted{color:var(--text-dim); font-size:12px;}
+.legend-note{font-size:12.5px; color:var(--text-dim); margin:8px 0 0; max-width:1100px;}
+@media (max-width:1100px){ .stages{grid-template-columns:repeat(2,minmax(0,1fr));} .brokers{grid-template-columns:1fr;} .config-grid{grid-template-columns:1fr 1fr;} }
+@media (max-width:640px){ header, main{padding-left:16px; padding-right:16px;} .stages{grid-template-columns:1fr;} .config-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Data space federado — montadora e fornecedores (Orion NGSI-v2)</h1>
+  <p>Três domínios, cada um com o seu Orion e o seu conector. Os brokers trocam contexto NGSI entre si
+    (federação push via <code>/v2/op/notify</code> e pull via registration → <code>/v2/op/query</code>),
+    mas todas as mensagens passam pelos conectores, que aplicam o acordo. Clique em qualquer seta para ver o
+    cabeçalho e o payload NGSI.</p>
+  <div class="status-row">
+    <div class="status-chip"><span class="dot" id="dot-montadora"></span> connector-montadora <span id="chip-montadora">:8080</span></div>
+    <div class="status-chip"><span class="dot" id="dot-baterias"></span> connector-baterias <span id="chip-baterias">:8081</span></div>
+    <div class="status-chip"><span class="dot" id="dot-assentos"></span> connector-assentos <span id="chip-assentos">:8082</span></div>
+    <div class="mode" role="group" aria-label="modo">
+      <button id="mode-live" onclick="setMode('live')">Ao vivo (conectores)</button>
+      <button id="mode-replay" onclick="setMode('replay')">Roteiro gravado</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<details class="config">
+  <summary>Configuração (endereços e token de confiança)</summary>
+  <div class="config-grid">
+    <label>Conector Montadora<input id="cfg-montadora"></label>
+    <label>Conector Baterias<input id="cfg-baterias"></label>
+    <label>Conector Assentos<input id="cfg-assentos"></label>
+    <label>Token de confiança<input id="cfg-token" value="dataspace-demo-trust-2026"></label>
+  </div>
+</details>
+
+<div class="section-label">Etapas <span class="spacer"></span>
+  <button class="ghost" onclick="runAll()">Executar tudo em sequência</button>
+  <button class="ghost" onclick="resetAll()">Reiniciar</button>
+</div>
+<div class="stages">
+  <div class="stage">
+    <div class="id">E0 · INTRA-DOMÍNIO</div>
+    <h3>Publicar contexto local</h3>
+    <p>Cada participante grava as suas entidades no próprio Orion: ProductionOrder (montadora), SupplyLot e InventoryLevel (fornecedores).</p>
+    <div class="btn-col"><button onclick="stage('E0')">Semear os três Orions</button></div>
+    <div class="result" id="res-E0"></div>
+  </div>
+  <div class="stage">
+    <div class="id">E1 · CONTROL PLANE</div>
+    <h3>Descoberta e negociação</h3>
+    <p>Conector ↔ conector: a montadora lê o catálogo dos dois fornecedores e negocia; cada fornecedor faz o mesmo com a montadora.</p>
+    <div class="btn-col"><button onclick="stage('E1')">Negociar os 4 acordos</button></div>
+    <div class="result" id="res-E1"></div>
+  </div>
+  <div class="stage fed">
+    <div class="id">E2 · FEDERAÇÃO</div>
+    <h3>Estabelecer a federação NGSI</h3>
+    <p>Provedor cria a subscription no seu Orion apontando para o próprio conector; consumidor registra o provedor como context provider.</p>
+    <div class="btn-col"><button class="fed" onclick="stage('E2')">Criar subscriptions e registrations</button></div>
+    <div class="result" id="res-E2"></div>
+  </div>
+  <div class="stage fed">
+    <div class="id">E3 · FEDERAÇÃO PUSH</div>
+    <h3>Fornecedores → montadora</h3>
+    <p>O MES do fornecedor atualiza o lote; o Orion notifica, o conector filtra atributos, a montadora persiste via /v2/op/notify.</p>
+    <div class="btn-col">
+      <button class="fed" onclick="stage('E3','baterias')">Baterias atualiza lote</button>
+      <button class="fed" onclick="stage('E3','assentos')">Assentos atualiza sequência JIS</button>
+    </div>
+    <div class="result" id="res-E3"></div>
+  </div>
+  <div class="stage fed">
+    <div class="id">E4 · FEDERAÇÃO PUSH</div>
+    <h3>Montadora → fornecedores</h3>
+    <p>Replanejamento da ordem de produção: uma atualização no Orion da montadora gera duas notificações (fan-out), uma por acordo.</p>
+    <div class="btn-col"><button class="fed" onclick="stage('E4')">Montadora replaneja a ordem</button></div>
+    <div class="result" id="res-E4"></div>
+  </div>
+  <div class="stage fed">
+    <div class="id">E5 · FEDERAÇÃO PULL</div>
+    <h3>Consulta de estoque sob demanda</h3>
+    <p>A app da montadora consulta só o próprio Orion; a entidade é registrada, então o Orion faz forwarding até o Orion do fornecedor.</p>
+    <div class="btn-col">
+      <button class="pull" onclick="stage('E5','baterias')">Consultar estoque de baterias</button>
+      <button class="pull" onclick="stage('E5','assentos')">Consultar estoque de assentos</button>
+    </div>
+    <div class="result" id="res-E5"></div>
+  </div>
+  <div class="stage pol">
+    <div class="id">E6 · SOBERANIA</div>
+    <h3>Uso da cópia federada</h3>
+    <p>O lote de baterias está no Orion da montadora, com o acordo nos metadados. Visualizar é permitido; repassar ao fornecedor de assentos, não.</p>
+    <div class="btn-col">
+      <button onclick="stage('E6','visualizar')">Visualizar lote de baterias</button>
+      <button class="danger" onclick="stage('E6','redistribuir')">Redistribuir para Assentos</button>
+    </div>
+    <div class="result" id="res-E6"></div>
+  </div>
+  <div class="stage pol">
+    <div class="id">E7 · REVOGAÇÃO</div>
+    <h3>Fornecedor revoga o acordo</h3>
+    <p>A subscription continua no Orion, mas o conector do fornecedor passa a barrar a saída (push) e a consulta (pull).</p>
+    <div class="btn-col">
+      <button class="danger" onclick="stage('E7','revoke')">Baterias revoga acordo</button>
+      <button class="danger" onclick="stage('E7','push')">Atualizar lote (deve barrar)</button>
+      <button class="danger" onclick="stage('E7','pull')">Consultar estoque (deve barrar)</button>
+    </div>
+    <div class="result" id="res-E7"></div>
+  </div>
+</div>
+
+<div class="section-label">Diagrama de sequência das mensagens <span class="spacer"></span>
+  <button class="ghost" onclick="exportTrace()">Exportar trace (JSON)</button>
+</div>
+<div class="toolbar">
+  <label><input type="checkbox" data-kind="sim" checked> <span class="sw" style="border-color:var(--gray)"></span> simulador → conector</label>
+  <label><input type="checkbox" data-kind="control" checked> <span class="sw" style="border-color:var(--amber)"></span> control plane (conector ↔ conector)</label>
+  <label><input type="checkbox" data-kind="ngsi" checked> <span class="sw" style="border-color:var(--teal)"></span> NGSI intra-domínio</label>
+  <label><input type="checkbox" data-kind="fed-push" checked> <span class="sw" style="border-color:var(--blue); border-top-width:3px"></span> federação push</label>
+  <label><input type="checkbox" data-kind="fed-pull" checked> <span class="sw" style="border-color:var(--violet); border-top-width:3px"></span> federação pull</label>
+  <label><input type="checkbox" id="opt-res" checked> <span class="sw dash" style="border-color:var(--text-dim)"></span> respostas</label>
+  <div class="counters" id="counters"></div>
+</div>
+<div class="diagram-wrap" id="diagram"><div class="empty">Nenhuma mensagem ainda — execute uma etapa acima.</div></div>
+<p class="legend-note">As faixas coloridas são os domínios de rede de cada empresa. Linhas com fundo azul/violeta são mensagens que fazem parte de uma
+  troca federada. Uma seta vermelha é uma resposta 4xx/5xx — em E6 e E7 é o conector aplicando a política.</p>
+
+<div class="section-label">Estado dos Context Brokers <span class="spacer"></span><span class="muted" id="state-src"></span></div>
+<div class="brokers" id="brokers"></div>
+
+</main>
+
+<aside class="inspector" id="inspector" aria-label="detalhes da mensagem">
+  <div class="ih"><h4 id="i-title"></h4><button class="ghost" onclick="closeInspector()">fechar</button></div>
+  <div class="ib" id="i-body"></div>
+</aside>
+
+<script src="config.js" onerror="void 0"></script>
+<script src="roteiro.js"></script>
+<script>
+const PARTS = ['montadora','baterias','assentos'];
+const LANES = [
+  {id:'simulador',            label:'Simulador',            sub:'navegador',       dom:null},
+  {id:'orion-baterias',       label:'Orion',                sub:'Baterias',        dom:'bat'},
+  {id:'connector-baterias',   label:'Conector',             sub:'Baterias',        dom:'bat'},
+  {id:'connector-montadora',  label:'Conector',             sub:'Montadora',       dom:'mont'},
+  {id:'orion-montadora',      label:'Orion',                sub:'Montadora',       dom:'mont'},
+  {id:'connector-assentos',   label:'Conector',             sub:'Assentos',        dom:'ass'},
+  {id:'orion-assentos',       label:'Orion',                sub:'Assentos',        dom:'ass'},
+];
+const DOMS = {
+  bat:{label:'FORNECEDOR TIER-1 · BATERIAS', color:'var(--band-bat)', stroke:'#1D9E75'},
+  mont:{label:'MONTADORA (OEM)', color:'var(--band-mont)', stroke:'#4C9BE8'},
+  ass:{label:'FORNECEDOR TIER-1 · ASSENTOS JIS', color:'var(--band-ass)', stroke:'#A77BE0'},
+};
+const STAGE_TITLES = {
+  E0:'Publicar contexto local', E1:'Descoberta e negociação (control plane)', E2:'Estabelecer a federação NGSI',
+  E3:'Federação PUSH: fornecedores → montadora', E4:'Federação PUSH: montadora → fornecedores (fan-out)',
+  E5:'Federação PULL: consulta via registration/forwarding', E6:'Soberania sobre a cópia federada', E7:'Revogação do acordo',
+};
+const KIND_COLOR = {sim:'#8a948e', control:'#EF9F27', ngsi:'#1D9E75', 'fed-push':'#4C9BE8', 'fed-pull':'#A77BE0'};
+const KIND_LABEL = {sim:'simulador', control:'control plane', ngsi:'NGSI intra-domínio', 'fed-push':'federação push', 'fed-pull':'federação pull'};
+
+let mode = 'live';
+let events = [];
+const lastSeq = {montadora:0, baterias:0, assentos:0};
+let replayTimer = null;
+
+// ---------------------------------------------------------------- config
+(function defaults(){
+  // Enderecos dos conectores: ?montadora=http://IP1:8080&baterias=http://IP2:8080&assentos=http://IP3:8080
+  // ou simulator/config.js (window.DS_CONFIG). Sem nada disso, assume tudo no mesmo host (compose unico).
+  const host = window.location.hostname || 'localhost';
+  const q = new URLSearchParams(window.location.search);
+  const cfg = window.DS_CONFIG || {};
+  const ports = {montadora: 8080, baterias: 8081, assentos: 8082};
+  for (const p of Object.keys(ports)){
+    const url = (q.get(p) || cfg[p] || `http://${host}:${ports[p]}`).trim();
+    document.getElementById('cfg-' + p).value = url;
+    try { document.getElementById('chip-' + p).textContent = new URL(url).host; } catch(e){}
+  }
+  if (q.get('token') || cfg.token) document.getElementById('cfg-token').value = q.get('token') || cfg.token;
+})();
+const base = p => document.getElementById('cfg-' + p).value.trim();
+const token = () => document.getElementById('cfg-token').value.trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------------------------------------------------------------- API (modo ao vivo)
+async function api(who, method, path, body, stageId){
+  const headers = {'Authorization':'Bearer ' + token(), 'X-Stage': stageId};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const res = await fetch(base(who) + path, {method, headers, body: body !== undefined ? JSON.stringify(body) : undefined});
+  const text = await res.text();
+  let json; try { json = JSON.parse(text); } catch(e){ json = text; }
+  return {ok: res.ok, status: res.status, body: json};
+}
+function show(stageId, text, kind){
+  const el = document.getElementById('res-' + stageId);
+  el.textContent = text; el.className = 'result ' + (kind || '');
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const detail = r => (r.body && r.body.detail) ? (typeof r.body.detail === 'string' ? r.body.detail : JSON.stringify(r.body.detail)) : ('HTTP ' + r.status);
+
+async function liveStage(id, arg){
+  const P = async (who, path, body) => api(who, 'POST', path, body, id);
+  switch(id){
+    case 'E0': {
+      for (const p of PARTS){ const r = await P(p, '/seed', {}); if (!r.ok) return show(id, 'falhou: ' + detail(r), 'blocked'); }
+      return show(id, '3 Orions semeados', 'ok');
+    }
+    case 'E1': {
+      const pairs = [['montadora','connector-baterias'],['montadora','connector-assentos'],['baterias','connector-montadora'],['assentos','connector-montadora']];
+      const ids = [];
+      for (const [who, prov] of pairs){
+        const r = await P(who, '/contract/request', {providerId: prov});
+        if (!r.ok) return show(id, 'falhou: ' + detail(r), 'blocked');
+        ids.push(r.body.agreementId.slice(0,8));
+      }
+      return show(id, 'acordos: ' + ids.join(' · '), 'ok');
+    }
+    case 'E2': {
+      let n = 0;
+      for (const p of PARTS){
+        const ag = await api(p, 'GET', '/agreements', undefined, id);
+        for (const a of (ag.body.consumed || [])){
+          if (a.federated) continue;
+          const r = await P(p, '/federation/start', {agreementId: a.agreementId});
+          if (!r.ok) return show(id, 'falhou: ' + detail(r), 'blocked');
+          n++;
+        }
+      }
+      return show(id, n ? `${n} federações ativas` : 'nenhum acordo novo — negocie em E1', n ? 'ok' : 'blocked');
+    }
+    case 'E3': case 'E4': {
+      const who = id === 'E4' ? 'montadora' : arg;
+      const r = await P(who, '/simulate/update', {target:'push'});
+      if (!r.ok) return show(id, 'falhou: ' + detail(r), 'blocked');
+      return show(id, `${who}: ` + Object.entries(r.body.attrs).filter(([k]) => k !== 'dateObserved').map(([k,v]) => `${k}=${typeof v === 'object' ? JSON.stringify(v) : v}`).join(', '), 'ok');
+    }
+    case 'E5': {
+      await P(arg, '/simulate/update', {target:'pull'});
+      const r = await P('montadora', '/app/query', {providerId: 'connector-' + arg});
+      if (!r.ok) return show(id, `consulta falhou (${r.status}): ` + detail(r), 'blocked');
+      return show(id, `${arg}: stockOnHand=${r.body.stockOnHand.value}, coverageDays=${r.body.coverageDays.value}`, 'ok');
+    }
+    case 'E6': {
+      const body = {entityId:'urn:ngsi-ld:SupplyLot:baterias:L-2026-0412', action: arg};
+      if (arg === 'redistribuir') body.targetConnectorId = 'connector-assentos';
+      const r = await P('montadora', '/use', body);
+      return r.ok ? show(id, `permitido: ${arg} (finalidade ${r.body.purpose})`, 'ok') : show(id, 'BLOQUEADO: ' + detail(r), 'blocked');
+    }
+    case 'E7': {
+      if (arg === 'revoke'){
+        const r = await P('baterias', '/federation/revoke', {consumerId:'connector-montadora'});
+        return r.ok ? show(id, 'acordo revogado: ' + r.body.revoked.map(x => x.slice(0,8)).join(', '), 'ok') : show(id, 'falhou: ' + detail(r), 'blocked');
+      }
+      if (arg === 'push'){
+        const r = await P('baterias', '/simulate/update', {target:'push'});
+        return show(id, r.ok ? 'Orion notificou; veja no diagrama o 403 no egress do conector' : 'falhou: ' + detail(r), r.ok ? 'ok' : 'blocked');
+      }
+      const r = await P('montadora', '/app/query', {providerId:'connector-baterias'});
+      return r.ok ? show(id, 'consulta respondida (acordo ainda ativo?)', 'ok') : show(id, `BLOQUEADO na origem → Orion da montadora respondeu ${r.status}`, 'blocked');
+    }
+  }
+}
+
+async function pollTrace(){
+  if (mode !== 'live') return;
+  let added = false;
+  for (const p of PARTS){
+    try {
+      const res = await fetch(`${base(p)}/trace?since=${lastSeq[p]}`);
+      const list = await res.json();
+      for (const e of list){ events.push(e); lastSeq[p] = Math.max(lastSeq[p], e.seq); added = true; }
+    } catch(e){}
+  }
+  if (added){ events.sort((a,b) => a.ts - b.ts || a.seq - b.seq); render(); }
+}
+
+async function refreshState(){
+  if (mode !== 'live') return;
+  const st = {};
+  for (const p of PARTS){
+    try { const r = await fetch(base(p) + '/entities'); if (r.ok) st[p] = await r.json(); } catch(e){}
+  }
+  renderBrokers(st, 'estado atual de cada Orion (atualiza a cada 3 s)');
+}
+
+async function pingHealth(){
+  let up = 0;
+  for (const p of PARTS){
+    const dot = document.getElementById('dot-' + p);
+    try { const r = await fetch(base(p) + '/health'); dot.className = 'dot ' + (r.ok ? 'ok' : 'fail'); if (r.ok) up++; }
+    catch(e){ dot.className = 'dot fail'; }
+  }
+  return up;
+}
+
+// ---------------------------------------------------------------- modo roteiro (sem backend)
+function replayStage(id, arg){
+  if (!window.ROTEIRO){ show(id, 'roteiro.js não encontrado', 'blocked'); return; }
+  const all = window.ROTEIRO.events.filter(e => e.stage === id);
+  // E3/E5/E7 têm sub-ações: filtra pelo bloco correspondente do roteiro
+  let sel = all;
+  const blocks = splitBlocks(all);
+  const pick = {E3:{baterias:0, assentos:1}, E5:{baterias:0, assentos:1}, E6:{visualizar:0, redistribuir:1}, E7:{revoke:0, push:1, pull:2}};
+  if (pick[id] && arg in pick[id]) sel = blocks[pick[id][arg]] || [];
+  const already = new Set(events.map(e => e.connector + e.seq));
+  const todo = sel.filter(e => !already.has(e.connector + e.seq));
+  if (!todo.length){ show(id, 'já reproduzido', ''); return; }
+  show(id, `reproduzindo ${todo.length} mensagens do roteiro…`, 'ok');
+  return new Promise(resolve => {
+    let i = 0;
+    const step = () => {
+      events.push(todo[i++]); render(true);
+      if (i < todo.length) replayTimer = setTimeout(step, 260); else { show(id, `${todo.length} mensagens reproduzidas`, 'ok'); resolve(); }
+    };
+    step();
+  });
+}
+// Um "bloco" começa a cada chamada do simulador.
+function splitBlocks(list){
+  const out = [];
+  for (const e of list){
+    if (e.from === 'simulador' && e.phase === 'req') out.push([]);
+    if (!out.length) out.push([]);
+    out[out.length-1].push(e);
+  }
+  // no E5 cada consulta tem 2 chamadas do simulador (atualiza WMS + consulta): junta em pares
+  if (list.length && list[0].stage === 'E5' && out.length === 4) return [out[0].concat(out[1]), out[2].concat(out[3])];
+  return out;
+}
+
+// ---------------------------------------------------------------- orquestração
+async function stage(id, arg){
+  if (mode === 'live') return liveStage(id, arg);
+  return replayStage(id, arg);
+}
+async function runAll(){
+  const seq = [['E0'],['E1'],['E2'],['E3','baterias'],['E3','assentos'],['E4'],['E5','baterias'],['E5','assentos'],['E6','visualizar'],['E6','redistribuir'],['E7','revoke'],['E7','push'],['E7','pull']];
+  for (const [id, arg] of seq){ await stage(id, arg); await sleep(mode === 'live' ? 900 : 300); }
+  if (mode === 'live') await pollTrace();
+}
+async function resetAll(){
+  clearTimeout(replayTimer);
+  events = []; PARTS.forEach(p => lastSeq[p] = 0);
+  document.querySelectorAll('.result').forEach(el => { el.textContent = ''; el.className = 'result'; });
+  if (mode === 'live'){ for (const p of PARTS){ try { await fetch(base(p) + '/reset', {method:'POST'}); } catch(e){} } refreshState(); }
+  else renderBrokers(window.ROTEIRO ? window.ROTEIRO.finalState : {}, 'estado ao final do roteiro gravado');
+  render();
+}
+async function setMode(m){
+  mode = m;
+  document.getElementById('mode-live').className = m === 'live' ? 'on' : '';
+  document.getElementById('mode-replay').className = m === 'replay' ? 'on' : '';
+  await resetAll();
+}
+
+// ---------------------------------------------------------------- diagrama SVG
+const X0 = 80, DX = 168, TOP = 66, ROW = 30, STAGE_ROW = 34;
+const laneX = id => { const i = LANES.findIndex(l => l.id === id); return X0 + (i < 0 ? 0 : i) * DX; };
+const domOf = id => (LANES.find(l => l.id === id) || {}).dom;
+
+function shortPath(p){
+  return p.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, m => '{' + m.slice(0,8) + '}')
+          .replace(/urn:ngsi-ld:([A-Za-z]+):[a-z]+:([A-Za-z0-9\-]+)/g, '{$1:$2}')
+          .replace(/\?.*$/, '');
+}
+function resText(e){
+  let t = String(e.status || 'erro');
+  const d = e.body && e.body.detail;
+  if (e.status >= 400 && d) t += ' ' + (typeof d === 'string' ? d : JSON.stringify(d));
+  else if (e.status === 201 && e.headers && e.headers.Location) t += ' Location ' + shortPath(e.headers.Location).replace('/v2/','');
+  return t.length > 64 ? t.slice(0, 62) + '…' : t;
+}
+
+function visibleEvents(){
+  const kinds = new Set([...document.querySelectorAll('.toolbar input[data-kind]')].filter(i => i.checked).map(i => i.dataset.kind));
+  const showRes = document.getElementById('opt-res').checked;
+  return events.filter(e => kinds.has(e.kind) && (showRes || e.phase === 'req'));
+}
+
+function render(scrollEnd){
+  const wrap = document.getElementById('diagram');
+  renderCounters();
+  const list = visibleEvents();
+  if (!list.length){ wrap.innerHTML = '<div class="empty">Nenhuma mensagem ainda — execute uma etapa acima.</div>'; return; }
+  const W = X0 + (LANES.length - 1) * DX + 90;
+  let y = 6, rows = [], lastStage = null;
+  for (const e of list){
+    if (e.stage !== lastStage){ rows.push({type:'stage', y, stage:e.stage}); y += STAGE_ROW; lastStage = e.stage; }
+    rows.push({type:'msg', y, e}); y += ROW;
+  }
+  const H = y + 20;
+  const bands = (h, labels) => Object.entries(DOMS).map(([k, d]) => {
+    const ids = LANES.filter(l => l.dom === k).map(l => laneX(l.id));
+    const x1 = Math.min(...ids) - DX/2 + 8, x2 = Math.max(...ids) + DX/2 - 8;
+    return `<rect x="${x1}" y="${labels ? 4 : -12}" width="${x2-x1}" height="${h + 8}" rx="10" fill="${d.color}" stroke="${d.stroke}" stroke-opacity=".45"/>` +
+      (labels ? `<text x="${(x1+x2)/2}" y="18" text-anchor="middle" font-size="10" font-weight="600" fill="${d.stroke}" letter-spacing=".06em">${d.label}</text>` : '');
+  }).join('');
+  // cabeçalho fixo (raias + domínios)
+  let head = `<svg width="${W}" height="${TOP}" viewBox="0 0 ${W} ${TOP}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${TOP}" fill="#141b19"/>` + bands(TOP, true);
+  for (const l of LANES){
+    const x = laneX(l.id);
+    head += `<line x1="${x}" y1="60" x2="${x}" y2="${TOP}" stroke="#3a4741" stroke-dasharray="3 4"/>`;
+    head += `<rect x="${x-62}" y="24" width="124" height="34" rx="7" fill="#141b19" stroke="${l.dom ? DOMS[l.dom].stroke : '#5b6660'}"/>`;
+    head += `<text x="${x}" y="39" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e7ece9" font-family="Inter, sans-serif">${l.label}</text>`;
+    head += `<text x="${x}" y="52" text-anchor="middle" font-size="10" fill="#9aa39d">${l.sub}</text>`;
+  }
+  head += '</svg>';
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<defs>${Object.entries(KIND_COLOR).concat([['err','#E24B4A']]).map(([k,c]) =>
+        `<marker id="ah-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')}</defs>`;
+  s += bands(H, false);
+  for (const l of LANES){ const x = laneX(l.id); s += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#3a4741" stroke-dasharray="3 4"/>`; }
+  for (const r of rows){
+    if (r.type === 'stage'){
+      const title = STAGE_TITLES[r.stage] || r.stage;
+      const fed = ['E2','E3','E4','E5'].includes(r.stage), pol = ['E6','E7'].includes(r.stage);
+      const c = fed ? '#4C9BE8' : pol ? '#D85A30' : '#1D9E75';
+      s += `<line x1="8" y1="${r.y+8}" x2="${W-8}" y2="${r.y+8}" stroke="#3a4741"/>`;
+      s += `<rect x="12" y="${r.y+12}" width="34" height="16" rx="8" fill="${c}"/><text x="29" y="${r.y+23.5}" text-anchor="middle" font-size="10" font-weight="600" fill="#0c1110">${r.stage}</text>`;
+      s += `<text x="54" y="${r.y+24}" font-size="11.5" font-weight="600" fill="#e7ece9" font-family="Inter, sans-serif">${esc(title)}</text>`;
+      continue;
+    }
+    const e = r.e, x1 = laneX(e.from), x2 = laneX(e.to), yy = r.y + 18;
+    const isRes = e.phase === 'res', err = isRes && (e.status >= 400 || e.status === 0);
+    const fed = e.kind === 'fed-push' || e.kind === 'fed-pull';
+    const color = err ? '#E24B4A' : KIND_COLOR[e.kind] || '#8a948e';
+    const mk = err ? 'err' : e.kind;
+    const crossDomain = domOf(e.from) && domOf(e.to) && domOf(e.from) !== domOf(e.to);
+    const idx = events.indexOf(e);
+    s += `<g class="row-hit" onclick="inspect(${idx})"><rect class="hl" x="0" y="${r.y}" width="${W}" height="${ROW}" fill="${fed ? (e.kind === 'fed-push' ? 'rgba(76,155,232,.07)' : 'rgba(167,123,224,.07)') : 'transparent'}"/>`;
+    const dir = x2 > x1 ? 1 : -1;
+    s += `<line x1="${x1 + dir*3}" y1="${yy}" x2="${x2 - dir*3}" y2="${yy}" stroke="${color}" stroke-width="${fed || crossDomain ? 2.4 : 1.4}" ${isRes ? 'stroke-dasharray="5 4"' : ''} marker-end="url(#ah-${mk})"/>`;
+    const label = isRes ? resText(e) : `${e.method} ${shortPath(e.path)}`;
+    const lx = (x1 + x2) / 2;
+    s += `<text x="${lx}" y="${yy - 5}" text-anchor="middle" font-size="10.5" fill="${isRes && !err ? '#9aa39d' : color}" stroke="#141b19" stroke-width="3" paint-order="stroke" ${!isRes && fed ? 'font-weight="600"' : ''}>${esc(label)}</text>`;
+    s += `<title>${esc((e.note || '') + (e.note ? ' — ' : '') + 'clique para ver headers e payload')}</title></g>`;
+  }
+  s += '</svg>';
+  const atEnd = wrap.scrollTop + wrap.clientHeight >= wrap.scrollHeight - 40;
+  wrap.innerHTML = `<div class="lane-head" style="width:${W}px">${head}</div>` + s;
+  if (scrollEnd || atEnd) wrap.scrollTop = wrap.scrollHeight;
+}
+
+function renderCounters(){
+  const reqs = events.filter(e => e.phase === 'req');
+  const by = k => reqs.filter(e => e.kind === k).length;
+  const cross = reqs.filter(e => domOf(e.from) && domOf(e.to) && domOf(e.from) !== domOf(e.to)).length;
+  const blocked = events.filter(e => e.phase === 'res' && e.status >= 400).length;
+  document.getElementById('counters').innerHTML =
+    `<span class="counter">${reqs.length} requisições</span>` +
+    `<span class="counter" style="color:var(--blue)">${by('fed-push')} push</span>` +
+    `<span class="counter" style="color:var(--violet)">${by('fed-pull')} pull</span>` +
+    `<span class="counter" style="color:var(--amber)">${cross} entre domínios</span>` +
+    `<span class="counter" style="color:var(--red)">${blocked} bloqueios/erros</span>`;
+}
+document.querySelectorAll('.toolbar input').forEach(i => i.addEventListener('change', () => render()));
+
+// ---------------------------------------------------------------- inspector
+function inspect(i){
+  const e = events[i]; if (!e) return;
+  const pair = events.find(x => x.rid === e.rid && x !== e);
+  const req = e.phase === 'req' ? e : pair, res = e.phase === 'res' ? e : pair;
+  const lane = id => { const l = LANES.find(x => x.id === id); return l ? `${l.label} ${l.sub}` : id; };
+  document.getElementById('i-title').textContent = req ? `${req.method} ${req.path}` : e.path;
+  let h = '';
+  if (req && req.note) h += `<div class="note">${esc(req.note)}</div>`;
+  h += `<div class="kv">
+    <div>etapa</div><div>${esc(e.stage)} · ${esc(STAGE_TITLES[e.stage] || '')}</div>
+    <div>tipo</div><div><span class="pill" style="background:${KIND_COLOR[e.kind]}22;color:${KIND_COLOR[e.kind]}">${KIND_LABEL[e.kind] || e.kind}</span></div>
+    <div>de → para</div><div>${esc(lane(req ? req.from : e.from))} → ${esc(lane(req ? req.to : e.to))}</div>
+    <div>status</div><div style="color:${res && res.status >= 400 ? 'var(--red)' : 'var(--teal)'}">${res ? esc(res.status) : '…'}</div>
+    <div>registrado por</div><div>${esc(e.connector)}</div></div>`;
+  if (req){
+    h += `<b>Cabeçalhos da requisição</b><pre>${esc(Object.entries(req.headers || {}).map(([k,v]) => `${k}: ${v}`).join('\n') || '—')}</pre>`;
+    h += `<b>Payload da requisição</b><pre>${esc(req.body == null ? '—' : JSON.stringify(req.body, null, 2))}</pre>`;
+  }
+  if (res){
+    if (res.headers && Object.keys(res.headers).length) h += `<b>Cabeçalhos da resposta</b><pre>${esc(Object.entries(res.headers).map(([k,v]) => `${k}: ${v}`).join('\n'))}</pre>`;
+    h += `<b>Payload da resposta</b><pre>${esc(res.body == null ? '— (sem corpo)' : JSON.stringify(res.body, null, 2))}</pre>`;
+  }
+  document.getElementById('i-body').innerHTML = h;
+  document.getElementById('inspector').classList.add('open');
+}
+function closeInspector(){ document.getElementById('inspector').classList.remove('open'); }
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeInspector(); });
+
+// ---------------------------------------------------------------- estado dos brokers
+function attrsLine(ent){
+  return Object.entries(ent).filter(([k,v]) => k !== 'id' && k !== 'type' && v && typeof v === 'object')
+    .map(([k,v]) => `<b>${esc(k)}</b>=${esc(typeof v.value === 'object' ? JSON.stringify(v.value) : v.value)}`).join(' · ');
+}
+function renderBrokers(st, src){
+  document.getElementById('state-src').textContent = src || '';
+  const cls = {montadora:'mont', baterias:'bat', assentos:'ass'};
+  const title = {montadora:'Orion da Montadora', baterias:'Orion do Fornecedor de Baterias', assentos:'Orion do Fornecedor de Assentos'};
+  const sp = {montadora:'/montadora', baterias:'/baterias', assentos:'/assentos'};
+  let h = '';
+  for (const p of ['baterias','montadora','assentos']){
+    const d = (st || {})[p];
+    h += `<div class="broker ${cls[p]}"><h3>${title[p]}</h3><div class="sub">orion-${p}</div>`;
+    if (!d){ h += '<div class="muted">sem dados (Orion/conector indisponível)</div></div>'; continue; }
+    h += `<h5>Entidades próprias · ${sp[p]}</h5>`;
+    h += d.local.length ? d.local.map(e => `<div class="ent"><div class="eid">${esc(e.type)} · ${esc(e.id)}</div><div class="attrs">${attrsLine(e)}</div></div>`).join('') : '<div class="muted">nenhuma</div>';
+    h += `<h5>Cópias federadas · /federado/#</h5>`;
+    h += d.federated.length ? d.federated.map(e => {
+      const md = (Object.values(e).find(v => v && v.metadata && v.metadata.dsAgreementId) || {}).metadata || {};
+      return `<div class="ent fedcopy"><div class="eid">${esc(e.type)} · ${esc(e.id)}</div><div class="attrs">${attrsLine(e)}</div>
+        <div class="prov">de ${esc(md.dsProvider ? md.dsProvider.value : '?')} · acordo ${esc(md.dsAgreementId ? md.dsAgreementId.value.slice(0,8) : '?')} · redistribuir=${esc(md.dsAllowRedistribution ? md.dsAllowRedistribution.value : '?')}</div></div>`;
+    }).join('') : '<div class="muted">nenhuma ainda (ver E3/E4)</div>';
+    h += `<h5>Subscriptions (federação push de saída)</h5>`;
+    h += d.subscriptions.length ? d.subscriptions.map(s => `<div class="ent"><div class="eid">${esc(s.description || s.id)}</div><div class="attrs">notify → ${esc(shortPath(s.notification.http.url))}<br>timesSent=${esc(s.notification.timesSent ?? 0)} · failsCounter=${esc(s.notification.failsCounter ?? 0)}</div></div>`).join('') : '<div class="muted">nenhuma</div>';
+    h += `<h5>Registrations (federação pull)</h5>`;
+    h += d.registrations.length ? d.registrations.map(r => `<div class="ent"><div class="eid">${esc(r.description || r.id)}</div><div class="attrs">${esc(r.dataProvided.entities.map(x => x.type).join(', '))} → ${esc(shortPath(r.provider.http.url))}</div></div>`).join('') : '<div class="muted">nenhuma</div>';
+    h += '</div>';
+  }
+  document.getElementById('brokers').innerHTML = h;
+}
+
+function exportTrace(){
+  const blob = new Blob([JSON.stringify(events, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'trace-dataspace-federado.json'; a.click();
+}
+
+// ---------------------------------------------------------------- inicialização
+(async function init(){
+  const up = await pingHealth();
+  await setMode(up === 3 ? 'live' : 'replay');
+  setInterval(pollTrace, 1000);
+  setInterval(refreshState, 3000);
+  setInterval(pingHealth, 5000);
+})();
+</script>
+</body>
+</html>

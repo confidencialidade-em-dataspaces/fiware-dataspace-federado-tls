@@ -1,0 +1,50 @@
+# VM 1 -- Montadora (OEM): Mongo + Orion + conector (+ simulador web).
+# Uso (na raiz do projeto, com .env preenchido):
+#   docker compose -f deploy/docker-compose.montadora.yaml --env-file .env up -d --build
+name: ds-montadora
+
+services:
+  mongo-montadora:
+    image: mongo:4.4
+    command: --nojournal --wiredTigerCacheSizeGB 0.25
+    restart: unless-stopped
+    volumes: [mongo-montadora:/data/db]
+    networks: [rede-montadora]
+
+  orion-montadora:
+    image: fiware/orion:latest
+    platform: linux/amd64
+    restart: unless-stopped
+    depends_on: [mongo-montadora]
+    command: -dbURI mongodb://mongo-montadora:27017/orion -logLevel INFO
+    # Orion NUNCA exposto na rede: so a propria VM (debug) alcanca.
+    ports: ["127.0.0.1:1026:1026"]
+    networks: [rede-montadora]
+
+  connector-montadora:
+    build: ../connector
+    restart: unless-stopped
+    depends_on: [orion-montadora]
+    environment:
+      PARTICIPANT_ID: montadora
+      SHARED_TOKEN: ${SHARED_TOKEN:?defina SHARED_TOKEN no .env}
+      POLICY_TTL_MINUTES: ${POLICY_TTL_MINUTES:-15}
+      # Enderecos dos OUTROS conectores (outras VMs). O proprio Orion e o proprio
+      # conector continuam sendo resolvidos pelo DNS da rede Docker local.
+      PUBLIC_URL_BATERIAS: http://${IP_BATERIAS:?defina IP_BATERIAS no .env}:8080
+      PUBLIC_URL_ASSENTOS: http://${IP_ASSENTOS:?defina IP_ASSENTOS no .env}:8080
+    ports: ["8080:8080"]
+    networks: [rede-montadora]
+
+  # Simulador web (estatico). Pode rodar em qualquer lugar; aqui fica na VM1.
+  simulator:
+    image: nginx:alpine
+    restart: unless-stopped
+    volumes: ["../simulator:/usr/share/nginx/html:ro"]
+    ports: ["8090:80"]
+
+networks:
+  rede-montadora:
+
+volumes:
+  mongo-montadora:
